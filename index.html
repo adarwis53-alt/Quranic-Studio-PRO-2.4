@@ -233,6 +233,15 @@
       scrollbar-width: none;
     }
 
+    /* Sticky Mobile Preview & Quick Jump Toolbar */
+    @media (max-width: 1023px) {
+      #studioPreviewToolbar {
+        position: sticky !important;
+        top: var(--sticky-header-height, 148px) !important;
+        z-index: 25 !important;
+      }
+    }
+
     /* Forced Device Layout Modes (HP vs Laptop) */
     body.device-mode-mobile {
       background-color: #cbd5e1 !important;
@@ -258,6 +267,11 @@
     body.device-mode-mobile #appShellContent {
       padding-left: 0 !important;
       padding-bottom: 5.5rem !important;
+    }
+    body.device-mode-mobile #studioPreviewToolbar {
+      position: sticky !important;
+      top: var(--sticky-header-height, 148px) !important;
+      z-index: 25 !important;
     }
     body.device-mode-mobile #mobileTopBar {
       display: flex !important;
@@ -293,8 +307,16 @@
       max-width: 410px !important;
       max-height: 75vh !important;
       border-radius: 1.5rem !important;
-      z-index: 50 !important;
+      z-index: 60 !important;
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28) !important;
+    }
+    body.device-mode-mobile #btnFloatingControlsJump,
+    body.device-mode-mobile #btnFloatingControlsJumpSeg {
+      display: inline-flex !important;
+      position: fixed !important;
+      bottom: 5.75rem !important;
+      right: max(1.5rem, calc(50% - 195px)) !important;
+      z-index: 45 !important;
     }
     body.device-mode-mobile #btnFloatingControlsJump {
       display: inline-flex !important;
@@ -304,31 +326,6 @@
     }
     body.device-mode-mobile #mobileModeBanner {
       display: flex !important;
-    }
-    body.device-mode-mobile #studioAyahColumn {
-      max-width: 440px !important;
-      width: 100% !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-    }
-    body.device-mode-mobile #openingCardsContainer {
-      grid-template-columns: 1fr !important;
-    }
-    body.device-mode-mobile #studioControlsAside:not(.hidden) {
-      position: fixed !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      bottom: 0 !important;
-      top: auto !important;
-      width: 100% !important;
-      max-width: 480px !important;
-      max-height: 82vh !important;
-      border-radius: 1.5rem 1.5rem 0 0 !important;
-      z-index: 50 !important;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25) !important;
-    }
-    body.device-mode-mobile #btnFloatingControlsJump {
-      display: inline-flex !important;
     }
 
     body.device-mode-desktop #appShellContent {
@@ -348,7 +345,8 @@
     body.device-mode-desktop #btnFloatingControlsJump {
       display: none !important;
     }
-    body.device-mode-desktop #studioMainLayout {
+    body.device-mode-desktop #studioMainLayout,
+    body.device-mode-desktop #segmentationMainLayout {
       flex-direction: row !important;
       align-items: flex-start !important;
     }
@@ -358,8 +356,8 @@
       left: auto !important;
       bottom: auto !important;
       transform: none !important;
-      width: 350px !important;
-      max-width: 350px !important;
+      width: 340px !important;
+      max-width: 340px !important;
       max-height: calc(100vh - 92px) !important;
       border-radius: 1rem !important;
       z-index: 20 !important;
@@ -532,7 +530,7 @@
       </div>
 
       <!-- STICKY TOP SEARCH & ACTION BAR -->
-      <header class="sticky top-0 z-30 glass-panel border-b border-slate-200/80 px-3 sm:px-6 py-2.5 sm:py-3">
+      <header id="appStickyHeader" class="sticky top-0 z-30 glass-panel border-b border-slate-200/80 px-3 sm:px-6 py-2.5 sm:py-3">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-3">
 
           <!-- Mobile Logo, Active Surah, Device Mode & Quick UI Theme Switcher -->
@@ -735,13 +733,10 @@
       <!-- VIEW 1: STUDIO AYAT & EKSPOR                                        -->
       <!-- =================================================================== -->
       <main id="view-studio" class="view-section flex-1 w-full px-3 sm:px-6 py-4 sm:py-5">
-        <!-- Mobile Backdrop for Controls Bottom Sheet -->
-        <div id="mobileControlsBackdrop" onclick="window.toggleControlsPanel(false)" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 transition-opacity"></div>
-
         <div id="studioMainLayout" class="flex flex-col lg:flex-row items-start justify-start gap-6 w-full">
 
-          <!-- LEFT STICKY COLUMN (DESKTOP) / BOTTOM-SHEET DRAWER (MOBILE < LG) -->
-          <aside id="studioControlsAside" class="hidden lg:block fixed lg:static inset-x-0 bottom-0 z-50 lg:z-auto max-h-[82vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[340px] xl:w-[370px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs transition-all duration-300 pb-6 lg:pb-0">
+          <!-- SHARED LEFT STICKY COLUMN (DESKTOP) / BOTTOM-SHEET DRAWER (MOBILE < LG) -->
+          <aside id="studioControlsAside" class="hidden lg:block fixed lg:static inset-x-0 bottom-0 z-[60] lg:z-auto max-h-[82vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[330px] xl:w-[355px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs transition-all duration-300 pb-6 lg:pb-0">
             <!-- Mobile Bottom-Sheet Drag Handle -->
             <div class="lg:hidden flex justify-center pt-2.5 pb-1 bg-slate-50/90">
               <span class="w-10 h-1.5 rounded-full bg-slate-300"></span>
@@ -942,7 +937,7 @@
           <div id="studioAyahColumn" class="flex-1 min-w-0 w-full max-w-4xl space-y-4 sm:space-y-5 transition-all duration-300">
 
             <!-- STICKY INTERACTIVE PREVIEW TOOLBAR -->
-            <div class="sticky top-[138px] sm:top-[116px] lg:top-[68px] z-20 flex flex-wrap items-center justify-between gap-2.5 bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border border-slate-200/90 shadow-xs">
+            <div id="studioPreviewToolbar" class="sticky top-[148px] sm:top-[116px] lg:top-[68px] z-20 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-2 sm:py-3 rounded-2xl border border-slate-200/90 shadow-sm">
               <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <!-- Toggle Buka Panel Pengaturan (Muncul saat panel ditutup di desktop) -->
                 <button
@@ -1248,62 +1243,306 @@
       </main>
 
       <!-- =================================================================== -->
-      <!-- VIEW 3: PROYEK SEGMENTASI & GLOBAL TEMPLATE                         -->
+      <!-- VIEW 2: SMART AYAH SEGMENTATION WORKSPACE                           -->
       <!-- =================================================================== -->
-      <main id="view-templates" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
-        <!-- Supabase Cloud Database Connection Card -->
-        <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-950 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="database" class="w-5 h-5"></i>
-              </div>
+      <main id="view-segmentation" class="view-section hidden flex-1 w-full px-3 sm:px-6 py-4 sm:py-6">
+        <div id="segmentationMainLayout" class="flex flex-col lg:flex-row items-start justify-start gap-6 w-full">
+          <!-- Dynamic Host for Shared Visual & Font Settings Panel -->
+          <div id="segmentationControlsHost" class="contents"></div>
+
+          <!-- Right Main Segmentation Content -->
+          <div class="flex-1 min-w-0 w-full space-y-6">
+            <!-- Workspace Header -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="text-base font-bold text-slate-900">Koneksi Supabase Cloud Sync</h2>
-                  <span id="supabaseStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">Mode Lokal (Offline)</span>
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mb-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                  <span>SMART AYAH SEGMENTATION</span>
                 </div>
-                <p class="text-xs text-slate-500">Hubungkan Project URL & Anon Key Supabase untuk menyimpan template dan proyek segmentasi ke cloud secara otomatis.</p>
+                <h2 class="text-xl font-bold text-slate-900">Pemotongan Segmen Bacaan & Sinkronisasi Murottal</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Potong ayat panjang berdasarkan kata Arab tanpa mengubah satu huruf atau harakat pun.</p>
+              </div>
+
+              <!-- Ayah Selector, Visual Settings Toggle & Project Save -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="btnOpenControlsPanelSeg"
+                  onclick="window.toggleControlsPanel(true)"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold shadow-2xs transition-all"
+                  title="Buka panel pengaturan font, warna, background & resolusi"
+                >
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-800"></i>
+                  <span>Atur Visual & Font</span>
+                </button>
+                <select id="segAyahSelector" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
+                  <!-- Populated dynamically -->
+                </select>
+                <button type="button" id="btnSaveSegProject" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+                  <i data-lucide="save" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>Simpan Proyek</span>
+                </button>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="btnSyncSupabaseNow" class="hidden px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5 transition-all">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Sinkronkan Ulang</span>
-              </button>
-              <button type="button" id="btnDisconnectSupabase" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition-all">
-                Putuskan
-              </button>
+
+            <!-- AUDIO PLAYER & AI-ASSISTED SEGMENTATION BAR -->
+            <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+                    <i data-lucide="audio-waveform" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-800">AI-Assisted Audio Alignment & Murottal Player</h3>
+                    <p class="text-[11px] text-slate-500">Unggah MP3/WAV murottal untuk deteksi jeda energi suara & rekomendasi batas segmen otomatis.</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1.5 border border-slate-200 transition-all">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-700"></i>
+                    <span id="audioFileNameLabel">Unggah Audio (MP3/WAV)</span>
+                    <input type="file" id="murottalFileInput" accept="audio/mp3,audio/wav,audio/mpeg,audio/*" class="hidden" />
+                  </label>
+                  <button type="button" id="btnRunAiSegmentation" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                    <span>Analisis & Rekomendasi AI</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Audio Controls & Waveform Scrubber -->
+              <div class="bg-slate-900 text-white p-4 rounded-xl space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="btnAudioPrevSeg" class="p-2 rounded-lg bg-white/10 hover:bg-white/20" title="Segmen Sebelumnya">
+                      <i data-lucide="skip-back" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" id="btnAudioPlayPause" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-xs flex items-center gap-1.5">
+                      <i data-lucide="play" id="audioPlayIcon" class="w-4 h-4"></i>
+                      <span id="audioPlayLabel">Play</span>
+                    </button>
+                    <button type="button" id="btnAudioNextSeg" class="p-2 rounded-lg bg-white/10 hover:bg-white/20" title="Segmen Berikutnya">
+                      <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" id="btnAudioLoopSeg" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1" title="Ulangi Segmen Aktif">
+                      <i data-lucide="repeat" class="w-3.5 h-3.5 text-amber-400"></i>
+                      <span>Loop Segmen</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-3 text-xs font-mono">
+                    <span id="audioCurrentTime">00:00.0</span> / <span id="audioTotalTime">00:00.0</span>
+                    <select id="audioSpeedSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs">
+                      <option value="0.75">0.75x</option>
+                      <option value="1" selected>1.0x</option>
+                      <option value="1.25">1.25x</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Scrubber Timeline -->
+                <input type="range" id="audioTimelineScrubber" min="0" max="100" step="0.1" value="0" class="w-full accent-amber-400 cursor-pointer" />
+                <audio id="murottalAudioElement" class="hidden"></audio>
+              </div>
+            </section>
+
+            <!-- INTERACTIVE WORD BOUNDARY EDITOR -->
+            <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">Editor Pemenggalan Kata Arab (Manual & Koreksi AI)</h3>
+                  <p class="text-xs text-slate-500">Klik tombol pemisah <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">|</span> di antara kata Arab untuk memotong atau menggabungkan segmen.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btnSegUndo" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1">
+                    <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                    <span>Undo</span>
+                  </button>
+                  <button type="button" id="btnSegRedo" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1">
+                    <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
+                    <span>Redo</span>
+                  </button>
+                  <button type="button" id="btnSegReset" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Reset Ayat Utuh</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive RTL Word Token Stream -->
+              <div id="wordBoundaryEditorBox" dir="rtl" class="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-wrap items-center gap-y-3 gap-x-1 leading-loose">
+                <!-- Populated dynamically with Arabic words & split toggles -->
+              </div>
+
+              <!-- Interactive LTR Translation Word Token Stream -->
+              <div id="transWordBoundarySection" class="pt-2 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Editor Pemenggalan Kata Terjemahan</h4>
+                    <p class="text-[11px] text-slate-500">Klik pemisah <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-emerald-800">|</span> di antara kata terjemahan agar selaras dengan potongan ayat Arab.</p>
+                  </div>
+                  <button type="button" id="btnAutoSyncTransSplits" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition-all">
+                    Selaraskan Otomatis dengan Arab
+                  </button>
+                </div>
+                <!-- Primary Local Translation Word Tokens (ID / MY) -->
+                <div id="transIdBoundaryWrapper" class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
+                    <span id="transPrimaryLangBadge" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px]">ID</span>
+                    <span id="transPrimaryLangTitle">Terjemahan Indonesia</span>
+                  </div>
+                  <div id="transWordBoundaryEditorBox" dir="ltr" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-wrap items-center gap-y-2.5 gap-x-1 leading-relaxed">
+                    <!-- Populated dynamically with Primary Translation words & split toggles -->
+                  </div>
+                </div>
+                <!-- English Translation Word Tokens (Visible when EN, ID+EN, MY+EN, EN+MY, or EN+ID active) -->
+                <div id="transEnBoundaryWrapper" class="hidden space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
+                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">EN</span>
+                    <span>Terjemahan Inggris (English)</span>
+                  </div>
+                  <div id="transEnWordBoundaryEditorBox" dir="ltr" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-wrap items-center gap-y-2.5 gap-x-1 leading-relaxed">
+                    <!-- Populated dynamically with English Translation words & split toggles -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quran Accuracy Integrity Status -->
+              <div id="quranIntegrityBadge" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <div class="flex items-center gap-2 font-semibold">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Validasi Ketepatan Mushaf: 100% Terverifikasi (0 huruf hilang, urutan & tanda waqaf utuh).</span>
+                </div>
+                <span id="segTotalBadge" class="font-mono font-bold">1 Segmen</span>
+              </div>
+            </section>
+
+            <!-- SEGMENT LIST, TRANSLATION MAPPING & LIVE PREVIEW -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <!-- Left: Segment Cards & Translation Editor -->
+              <div class="xl:col-span-7 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-slate-800">Daftar Segmen & Penyesuaian Terjemahan</h3>
+                  <button type="button" id="btnExportAllSegments" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Ekspor Semua Segmen (ZIP)</span>
+                  </button>
+                </div>
+                <div id="segmentsListContainer" class="space-y-3">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Right: Live Segment Canvas Preview (Segment View vs Context View) -->
+              <div class="xl:col-span-5 space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3 sticky top-20">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-700">Mode Tampilan Segmen:</span>
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                      <button type="button" data-segview="segment" class="seg-view-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs">Segment View</button>
+                      <button type="button" data-segview="context" class="seg-view-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600">Context View</button>
+                    </div>
+                  </div>
+
+                  <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                    <input type="checkbox" id="chkShowSegIndicator" checked class="rounded text-emerald-700 focus:ring-emerald-600" />
+                    <span>Tampilkan indikator urutan segmen (misal: 1/3)</span>
+                  </label>
+
+                  <!-- Live Segment Preview Box -->
+                  <div id="segmentLivePreviewBox" class="rounded-xl overflow-hidden border border-slate-200 aspect-video flex flex-col items-center justify-center p-6 text-center transition-all bg-black text-white">
+                    <!-- Populated dynamically -->
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnDownloadActiveSegmentPng" class="w-full py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>PNG Segmen Aktif</span>
+                  </button>
+                  <button type="button" id="btnDownloadFullAyahFromSeg" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+                    <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
+                    <span>PNG Ayat Lengkap</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- FLOATING QUICK-OPEN CONTROLS BUTTON IN SEGMENTATION (MOBILE / TABLET < LG) -->
+        <button
+          type="button"
+          id="btnFloatingControlsJumpSeg"
+          onclick="window.toggleControlsPanel()"
+          class="lg:hidden fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white text-xs font-bold shadow-xl border border-emerald-500/50 transition-all"
+        >
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
+          <span>Atur Visual & Font</span>
+        </button>
+      </main>
+
+      <!-- Global Mobile Backdrop for Controls Bottom Sheet (Works across Studio & Segmentation) -->
+      <div id="mobileControlsBackdrop" onclick="window.toggleControlsPanel(false)" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 transition-opacity"></div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: PROYEK & TEMPLATE (LOCAL + SUPABASE CLOUD SYNC)             -->
+      <!-- =================================================================== -->
+      <main id="view-templates" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- Supabase Cloud Sync Card -->
+        <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+                <i data-lucide="cloud" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Supabase Cloud Sync & Penyimpanan Lokal</h3>
+                <p class="text-[11px] text-slate-500">Hubungkan proyek Supabase Anda untuk menyinkronkan template desain & proyek segmentasi antar-perangkat.</p>
+              </div>
+            </div>
+            <span id="supabaseStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">
+              Mode Lokal (Offline)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="supabaseUrlInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Supabase Project URL</label>
+              <input type="url" id="supabaseUrlInput" placeholder="https://xyzcompany.supabase.co" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="supabaseAnonKeyInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Supabase Anon Public Key</label>
+              <input type="password" id="supabaseAnonKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono focus:outline-none focus:border-emerald-600" />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-            <div class="md:col-span-5">
-              <label for="supabaseUrlInput" class="block text-[11px] font-bold text-slate-600 mb-1">Supabase Project URL</label>
-              <input type="url" id="supabaseUrlInput" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-600" />
-            </div>
-            <div class="md:col-span-5">
-              <label for="supabaseAnonKeyInput" class="block text-[11px] font-bold text-slate-600 mb-1">Supabase Anon Public Key</label>
-              <input type="password" id="supabaseAnonKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono focus:outline-none focus:border-emerald-600" />
-            </div>
-            <div class="md:col-span-2">
-              <button type="button" id="btnConnectSupabase" class="w-full py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all">
-                <i data-lucide="cloud" class="w-4 h-4 text-amber-400"></i>
-                <span>Hubungkan</span>
-              </button>
-            </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnConnectSupabase" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all">
+              <i data-lucide="plug-zap" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Hubungkan & Sinkronkan</span>
+            </button>
+            <button type="button" id="btnSyncSupabaseNow" class="hidden px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5 transition-all">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Sinkronkan Sekarang</span>
+            </button>
+            <button type="button" id="btnDisconnectSupabase" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
+              <i data-lucide="unplug" class="w-3.5 h-3.5"></i>
+              <span>Putuskan Koneksi</span>
+            </button>
           </div>
         </section>
 
-        <!-- Global Templates Section -->
-        <section class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Saved Design Templates -->
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Global Design Templates</h2>
-              <p class="text-xs text-slate-500">Terapkan gaya visual, font, warna, dan resolusi secara instan ke seluruh surat.</p>
+              <h3 class="text-base font-bold text-slate-900">Global Design Templates</h3>
+              <p class="text-xs text-slate-500">Terapkan preset font, warna, dan resolusi ekspor hanya dengan satu klik.</p>
             </div>
-            <button type="button" onclick="window.promptSaveTemplate()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i>
+            <button type="button" onclick="window.promptSaveTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="plus" class="w-3.5 h-3.5 text-amber-400"></i>
               <span>Simpan Pengaturan Saat Ini</span>
             </button>
           </div>
@@ -1312,11 +1551,11 @@
           </div>
         </section>
 
-        <!-- Saved Segmentation Projects Section -->
-        <section class="space-y-4">
+        <!-- Saved Segmentation Projects -->
+        <section class="space-y-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Proyek Segmentasi Tersimpan</h2>
-            <p class="text-xs text-slate-500">Buka kembali pembagian segmen ayat dan timestamp murottal untuk melanjutkan pengeditan.</p>
+            <h3 class="text-base font-bold text-slate-900">Proyek Segmentasi Tersimpan</h3>
+            <p class="text-xs text-slate-500">Buka kembali potongan segmen ayat & waktu sinkronisasi yang pernah Anda simpan.</p>
           </div>
           <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Populated dynamically -->
@@ -3607,34 +3846,45 @@
         ctx.direction = "ltr";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        if ("wordSpacing" in ctx) {
-          ctx.wordSpacing = "0px";
-        }
 
-        let extraOffsetY = 0;
+        const isFirstEnglish = state.language === "both_en_id" || state.language === "both_en_ms";
+        const isDualLang = ["both", "both_ms_en", "both_en_ms", "both_en_id"].includes(state.language);
+
         for (let i = 0; i < trLines.length; i++) {
-          if (i > 0 && trLines[i].paragraphIndex !== trLines[i - 1].paragraphIndex) {
-            extraOffsetY += paragraphGap;
-          }
-          const isSecondParagraph = trLines[i].paragraphIndex > 0;
-          const isEnglishLine = state.language === "en"
-            || ((state.language === "both" || state.language === "both_ms_en") && isSecondParagraph)
-            || ((state.language === "both_en_id" || state.language === "both_en_ms") && !isSecondParagraph);
-          const activeSize = isSecondParagraph ? Math.max(14, Math.round(trFontSize * 0.9)) : trFontSize;
-          ctx.fillStyle = isEnglishLine ? state.transEnColor : state.transColor;
-          ctx.font = `${isEnglishLine ? "italic " : ""}400 ${activeSize}px "${state.transFont}", "Plus Jakarta Sans", sans-serif`;
-          ctx.globalAlpha = 1.0;
+          const lineObj = trLines[i];
+          const extraGap = lineObj.paragraphIndex > 0 ? paragraphGap : 0;
+          const lineY = cursorY + i * trLineHeight + trLineHeight / 2 + extraGap;
 
-          const lineY = cursorY + extraOffsetY + i * trLineHeight + trLineHeight / 2;
-          ctx.fillText(trLines[i].text, width / 2, lineY);
+          let lineColor = state.transColor;
+          let lineSize = trFontSize;
+          let lineStyle = "400";
+
+          if (state.language === "en") {
+            lineColor = state.transEnColor;
+            lineStyle = "italic 400";
+          } else if (isDualLang) {
+            if (isFirstEnglish) {
+              lineColor = lineObj.paragraphIndex === 0 ? state.transEnColor : state.transColor;
+              lineSize = lineObj.paragraphIndex === 0 ? trFontSize : Math.round(trFontSize * 0.9);
+              lineStyle = lineObj.paragraphIndex === 0 ? "italic 400" : "400";
+            } else {
+              lineColor = lineObj.paragraphIndex === 0 ? state.transColor : state.transEnColor;
+              lineSize = lineObj.paragraphIndex === 0 ? trFontSize : Math.round(trFontSize * 0.9);
+              lineStyle = lineObj.paragraphIndex === 0 ? "400" : "italic 400";
+            }
+          }
+
+          ctx.font = `${lineStyle} ${lineSize}px "${state.transFont}", "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = lineColor;
+          ctx.fillText(lineObj.text, width / 2, lineY);
         }
         ctx.restore();
       }
 
       return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => {
+        canvas.toBlob(blob => {
           if (blob) resolve(blob);
-          else reject(new Error("Gagal mengonversi kanvas ke PNG."));
+          else reject(new Error("Gagal merender PNG dari kanvas."));
         }, "image/png");
       });
     }
@@ -3668,7 +3918,6 @@
         const cleanKey = anonKey.trim();
         const client = window.supabase.createClient(cleanUrl, cleanKey);
 
-        // Uji koneksi ke tabel studio_templates
         const { error } = await client.from("studio_templates").select("id").limit(1);
         if (error) throw error;
 
@@ -3793,29 +4042,40 @@
       if (error) showToast(`Gagal unggah proyek ke Supabase: ${error.message}`, "warning");
     }
 
-    document.getElementById("btnConnectSupabase").addEventListener("click", async () => {
-      const url = document.getElementById("supabaseUrlInput").value;
-      const key = document.getElementById("supabaseAnonKeyInput").value;
-      if (!url || !key) {
-        showToast("Masukkan Project URL dan Anon Public Key Supabase.", "warning");
-        return;
-      }
-      await initSupabaseClient(url, key, false);
-    });
+    const btnConnectSupabaseEl = document.getElementById("btnConnectSupabase");
+    if (btnConnectSupabaseEl) {
+      btnConnectSupabaseEl.addEventListener("click", async () => {
+        const url = document.getElementById("supabaseUrlInput")?.value || "";
+        const key = document.getElementById("supabaseAnonKeyInput")?.value || "";
+        if (!url || !key) {
+          showToast("Masukkan Project URL dan Anon Public Key Supabase.", "warning");
+          return;
+        }
+        await initSupabaseClient(url, key, false);
+      });
+    }
 
-    document.getElementById("btnSyncSupabaseNow").addEventListener("click", async () => {
-      await pullFromSupabase();
-      showToast("Data template & proyek berhasil disinkronkan dengan Supabase.");
-    });
+    const btnSyncSupabaseNowEl = document.getElementById("btnSyncSupabaseNow");
+    if (btnSyncSupabaseNowEl) {
+      btnSyncSupabaseNowEl.addEventListener("click", async () => {
+        await pullFromSupabase();
+        showToast("Data template & proyek berhasil disinkronkan dengan Supabase.");
+      });
+    }
 
-    document.getElementById("btnDisconnectSupabase").addEventListener("click", () => {
-      state.supabase = { client: null, url: "", anonKey: "", connected: false };
-      localStorage.removeItem("quranic_teks_supabase_cfg");
-      document.getElementById("supabaseUrlInput").value = "";
-      document.getElementById("supabaseAnonKeyInput").value = "";
-      updateSupabaseStatusUi();
-      showToast("Koneksi Supabase diputuskan. Beralih ke penyimpanan lokal.");
-    });
+    const btnDisconnectSupabaseEl = document.getElementById("btnDisconnectSupabase");
+    if (btnDisconnectSupabaseEl) {
+      btnDisconnectSupabaseEl.addEventListener("click", () => {
+        state.supabase = { client: null, url: "", anonKey: "", connected: false };
+        localStorage.removeItem("quranic_teks_supabase_cfg");
+        const urlEl = document.getElementById("supabaseUrlInput");
+        const keyEl = document.getElementById("supabaseAnonKeyInput");
+        if (urlEl) urlEl.value = "";
+        if (keyEl) keyEl.value = "";
+        updateSupabaseStatusUi();
+        showToast("Koneksi Supabase diputuskan. Beralih ke penyimpanan lokal.");
+      });
+    }
 
     function saveLocalStudioData() {
       try {
@@ -3836,8 +4096,10 @@
         if (savedSbCfg) {
           const parsedCfg = JSON.parse(savedSbCfg);
           if (parsedCfg.url && parsedCfg.anonKey) {
-            document.getElementById("supabaseUrlInput").value = parsedCfg.url;
-            document.getElementById("supabaseAnonKeyInput").value = parsedCfg.anonKey;
+            const urlEl = document.getElementById("supabaseUrlInput");
+            const keyEl = document.getElementById("supabaseAnonKeyInput");
+            if (urlEl) urlEl.value = parsedCfg.url;
+            if (keyEl) keyEl.value = parsedCfg.anonKey;
             initSupabaseClient(parsedCfg.url, parsedCfg.anonKey, true);
           }
         }
@@ -3846,30 +4108,33 @@
       }
     }
 
-    document.getElementById("btnSaveSegProject").addEventListener("click", async () => {
-      const ayah = state.ayahs[state.seg.ayahIndex];
-      if (!ayah) return;
-      const projectData = {
-        id: `prj-${Date.now()}`,
-        surahNumber: state.currentSurah.n,
-        surahName: state.currentSurah.la,
-        ayahNumber: ayah.numberInSurah,
-        originalArabic: ayah.arabic,
-        splitAfterIndices: [...state.seg.splitAfterIndices],
-        transSplitAfterIndices: [...state.seg.transSplitAfterIndices],
-        transEnSplitAfterIndices: [...state.seg.transEnSplitAfterIndices],
-        segments: JSON.parse(JSON.stringify(state.seg.segments)),
-        viewMode: state.seg.viewMode,
-        showIndicator: state.seg.showIndicator,
-        updatedAt: new Date().toLocaleString("id-ID")
-      };
+    const btnSaveSegProjectEl = document.getElementById("btnSaveSegProject");
+    if (btnSaveSegProjectEl) {
+      btnSaveSegProjectEl.addEventListener("click", async () => {
+        const ayah = state.ayahs[state.seg.ayahIndex];
+        if (!ayah) return;
+        const projectData = {
+          id: `prj-${Date.now()}`,
+          surahNumber: state.currentSurah.n,
+          surahName: state.currentSurah.la,
+          ayahNumber: ayah.numberInSurah,
+          originalArabic: ayah.arabic,
+          splitAfterIndices: [...state.seg.splitAfterIndices],
+          transSplitAfterIndices: [...state.seg.transSplitAfterIndices],
+          transEnSplitAfterIndices: [...state.seg.transEnSplitAfterIndices],
+          segments: JSON.parse(JSON.stringify(state.seg.segments)),
+          viewMode: state.seg.viewMode,
+          showIndicator: state.seg.showIndicator,
+          updatedAt: new Date().toLocaleString("id-ID")
+        };
 
-      state.projectsStore.unshift(projectData);
-      saveLocalStudioData();
-      await pushProjectToSupabase(projectData);
-      showToast(state.supabase.connected ? "Proyek disimpan ke Lokal & Supabase Cloud!" : "Proyek segmentasi berhasil disimpan!");
-      renderTemplatesAndProjects();
-    });
+        state.projectsStore.unshift(projectData);
+        saveLocalStudioData();
+        await pushProjectToSupabase(projectData);
+        showToast(state.supabase.connected ? "Proyek disimpan ke Lokal & Supabase Cloud!" : "Proyek segmentasi berhasil disimpan!");
+        renderTemplatesAndProjects();
+      });
+    }
 
     window.promptSaveTemplate = async () => {
       const tplName = `Template ${state.arabicFont} (${state.resolution})`;
@@ -3942,47 +4207,98 @@
 
     function renderTemplatesAndProjects() {
       const tplGrid = document.getElementById("templatesGrid");
-      tplGrid.innerHTML = state.templatesStore.map(t => `
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-bold uppercase">${t.resolution} &bull; ${t.aspectRatio}</span>
-              <span class="text-[11px] text-slate-400">${t.bgMode}</span>
+      if (tplGrid) {
+        tplGrid.innerHTML = state.templatesStore.map(t => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-bold uppercase">${t.resolution} &bull; ${t.aspectRatio}</span>
+                <span class="text-[11px] text-slate-400">${t.bgMode}</span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-900">${t.namaTemplate}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">${t.arabicFont} (${t.arabicSize}px) &bull; ${t.transFont}</p>
             </div>
-            <h4 class="font-bold text-sm text-slate-900">${t.namaTemplate}</h4>
-            <p class="text-xs text-slate-500 mt-0.5">${t.arabicFont} (${t.arabicSize}px) &bull; ${t.transFont}</p>
+            <button type="button" onclick="window.applyGlobalTemplate('${t.id}')" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold">
+              Terapkan Template Ini
+            </button>
           </div>
-          <button type="button" onclick="window.applyGlobalTemplate('${t.id}')" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold">
-            Terapkan Template Ini
-          </button>
-        </div>
-      `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada template tersimpan.</p>`;
+        `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada template tersimpan.</p>`;
+      }
 
       const prjGrid = document.getElementById("projectsGrid");
-      prjGrid.innerHTML = state.projectsStore.map(p => `
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-4">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-emerald-800">${p.surahName} &bull; Ayat ${p.ayahNumber}</div>
-            <p dir="rtl" class="font-amiri text-xl text-slate-800 truncate mt-1">${p.originalArabic}</p>
-            <p class="text-[11px] text-slate-400 mt-1">${p.segments.length} Segmen &bull; ${p.updatedAt}</p>
+      if (prjGrid) {
+        prjGrid.innerHTML = state.projectsStore.map(p => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-emerald-800">${p.surahName} &bull; Ayat ${p.ayahNumber}</div>
+              <p dir="rtl" class="font-amiri text-xl text-slate-800 truncate mt-1">${p.originalArabic}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${p.segments.length} Segmen &bull; ${p.updatedAt}</p>
+            </div>
+            <button type="button" onclick="window.reopenSegProject('${p.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">
+              Buka Proyek
+            </button>
           </div>
-          <button type="button" onclick="window.reopenSegProject('${p.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">
-            Buka Proyek
-          </button>
-        </div>
-      `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada proyek segmentasi tersimpan.</p>`;
+        `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada proyek segmentasi tersimpan.</p>`;
+      }
     }
 
-    // =========================================================================
-    // 15. UI EVENT LISTENERS & NAVIGATION BINDINGS
-    // =========================================================================
-    function isEffectiveMobileLayout() {
-      if (state.deviceMode === "mobile") return true;
-      if (state.deviceMode === "desktop") return false;
-      return window.innerWidth < 1024;
+    function mountControlsPanelForView(viewName) {
+      const aside = document.getElementById("studioControlsAside");
+      const studioLayout = document.getElementById("studioMainLayout");
+      const segHost = document.getElementById("segmentationControlsHost");
+      const backdrop = document.getElementById("mobileControlsBackdrop");
+      if (!aside) return;
+
+      const isMobile = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth < 1024);
+
+      if (viewName === "segmentation" && segHost) {
+        segHost.appendChild(aside);
+        if (!isMobile) {
+          aside.classList.remove("hidden", "lg:hidden");
+          aside.style.display = "";
+          const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
+          if (openSegBtn) openSegBtn.classList.add("hidden");
+        } else {
+          // Ensure mobile bottom-sheet remains cleanly toggleable in segmentation
+          aside.style.display = "";
+          if (backdrop) {
+            backdrop.classList.toggle("hidden", aside.classList.contains("hidden"));
+          }
+        }
+      } else if (studioLayout) {
+        studioLayout.insertBefore(aside, studioLayout.firstChild);
+        if (isMobile && backdrop) {
+          backdrop.classList.toggle("hidden", aside.classList.contains("hidden"));
+        }
+      }
     }
 
-    state.isControlsOpen = !isEffectiveMobileLayout();
+    window.toggleControlsPanel = (forceOpen = null) => {
+      const aside = document.getElementById("studioControlsAside");
+      const backdrop = document.getElementById("mobileControlsBackdrop");
+      const openStudioBtn = document.getElementById("btnOpenControlsPanel");
+      const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
+      if (!aside) return;
+
+      const isMobile = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth < 1024);
+      const currentlyOpen = isMobile
+        ? !aside.classList.contains("hidden")
+        : aside.style.display !== "none" && !aside.classList.contains("lg:hidden");
+      const nextOpen = forceOpen !== null ? Boolean(forceOpen) : !currentlyOpen;
+
+      if (isMobile) {
+        aside.classList.toggle("hidden", !nextOpen);
+        aside.style.display = nextOpen ? "block" : "";
+        if (backdrop) backdrop.classList.toggle("hidden", !nextOpen);
+      } else {
+        aside.classList.toggle("lg:hidden", !nextOpen);
+        aside.style.display = nextOpen ? "" : "none";
+        if (backdrop) backdrop.classList.add("hidden");
+      }
+
+      if (openStudioBtn) openStudioBtn.classList.toggle("hidden", nextOpen);
+      if (openSegBtn) openSegBtn.classList.toggle("hidden", nextOpen && !isMobile);
+    };
 
     window.applyDeviceMode = (modeName, silent = false) => {
       const validModes = ["auto", "mobile", "desktop"];
@@ -3997,84 +4313,46 @@
       }
 
       document.querySelectorAll(".device-mode-btn").forEach(btn => {
-        const isSelected = btn.dataset.devicemode === chosen;
-        if (btn.classList.contains("flex-col")) {
-          btn.className = isSelected
-            ? "device-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-bold bg-white text-emerald-800 shadow-xs flex flex-col items-center gap-0.5 transition-all"
-            : "device-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 flex flex-col items-center gap-0.5 transition-all";
+        const isActive = btn.dataset.devicemode === chosen;
+        btn.classList.toggle("bg-white", isActive);
+        btn.classList.toggle("text-emerald-800", isActive);
+        btn.classList.toggle("shadow-xs", isActive);
+        btn.classList.toggle("text-slate-600", !isActive);
+      });
+
+      const aside = document.getElementById("studioControlsAside");
+      const backdrop = document.getElementById("mobileControlsBackdrop");
+      if (aside && backdrop) {
+        if (chosen === "mobile") {
+          aside.classList.add("hidden");
+          aside.style.display = "";
+          backdrop.classList.add("hidden");
         } else {
-          btn.className = isSelected
-            ? "device-mode-btn p-1.5 rounded-lg bg-white text-emerald-800 shadow-xs transition-all"
-            : "device-mode-btn p-1.5 rounded-lg text-slate-600 transition-all";
+          aside.classList.remove("hidden", "lg:hidden");
+          aside.style.display = "";
+          backdrop.classList.add("hidden");
         }
-      });
-
-      // Sesuaikan panel pengaturan: tertutup sebagai bottom-sheet di Mode HP, terbuka di Mode Laptop
-      window.toggleControlsPanel(!isEffectiveMobileLayout());
-
-      // Optimalkan ukuran pratinjau agar proporsional dengan mode perangkat
-      if (chosen === "mobile") {
-        state.previewSize = "sm";
-      } else if (chosen === "desktop") {
-        state.previewSize = "md";
-      }
-      document.querySelectorAll(".prev-size-btn").forEach(b => {
-        b.className = b.dataset.prevsize === state.previewSize
-          ? "prev-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs"
-          : "prev-size-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600";
-      });
-      if (state.ayahs.length > 0) {
-        renderOpeningCards();
-        renderAyahCards();
       }
 
       if (!silent) {
-        const labels = { auto: "Otomatis (Responsif)", mobile: "Tampilan HP (Bingkai Smartphone 430px)", desktop: "Mode Laptop (Split-Screen)" };
-        showToast(`Tampilan beralih ke ${labels[chosen]}.`);
-      }
-    };
-
-    document.querySelectorAll(".device-mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => window.applyDeviceMode(btn.dataset.devicemode));
-    });
-
-    window.toggleControlsPanel = (forceState = null) => {
-      const aside = document.getElementById("studioControlsAside");
-      const openBtn = document.getElementById("btnOpenControlsPanel");
-      const floatingLabel = document.getElementById("floatingControlsLabel");
-      const backdrop = document.getElementById("mobileControlsBackdrop");
-      if (!aside) return;
-
-      const isMobile = isEffectiveMobileLayout();
-      const nextState = typeof forceState === "boolean" ? forceState : !state.isControlsOpen;
-      state.isControlsOpen = nextState;
-
-      if (nextState) {
-        aside.classList.remove("hidden", "lg:hidden");
-        if (isMobile) {
-          aside.classList.add("block");
-          if (backdrop) backdrop.classList.remove("hidden");
-        } else {
-          aside.classList.add("lg:block");
-          if (backdrop) backdrop.classList.add("hidden");
-        }
-        if (openBtn) openBtn.classList.add("hidden");
-        if (floatingLabel) floatingLabel.textContent = "Tutup Pengaturan";
-      } else {
-        aside.classList.add("hidden");
-        aside.classList.remove("block", "lg:block");
-        if (!isMobile) aside.classList.add("lg:hidden");
-        if (backdrop) backdrop.classList.add("hidden");
-        if (openBtn && !isMobile) openBtn.classList.remove("hidden");
-        if (floatingLabel) floatingLabel.textContent = "Atur Visual & Font";
+        const labels = { auto: "Otomatis", mobile: "Tampilan HP", desktop: "Tampilan Laptop" };
+        showToast(`Mode perangkat diubah ke ${labels[chosen]}.`);
       }
       lucide.createIcons();
     };
+
+    document.querySelectorAll(".device-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        window.applyDeviceMode(btn.dataset.devicemode);
+      });
+    });
 
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
       const targetView = document.getElementById(`view-${viewName}`);
       if (targetView) targetView.classList.remove("hidden");
+
+      mountControlsPanelForView(viewName);
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.className = btn.dataset.nav === viewName
@@ -4087,330 +4365,65 @@
           ? "nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-emerald-800 font-semibold text-[11px]"
           : "nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-slate-500 font-medium text-[11px]";
       });
+
+      if (viewName === "studio" && state.ayahs.length > 0) {
+        const activeSegAyah = state.ayahs[state.seg.ayahIndex];
+        if (activeSegAyah) {
+          requestAnimationFrame(() => {
+            scrollToAndHighlightAyah(activeSegAyah.numberInSurah);
+          });
+        }
+      }
     }
 
-    document.querySelectorAll("[data-nav]").forEach(btn => {
-      btn.addEventListener("click", () => switchView(btn.dataset.nav));
-    });
+    function syncStickyHeaderOffset() {
+      const headerEl = document.getElementById("appStickyHeader");
+      if (headerEl) {
+        const h = headerEl.offsetHeight || 148;
+        document.documentElement.style.setProperty("--sticky-header-height", `${h}px`);
+      }
+    }
 
     function applyUiTheme(themeName) {
       const validThemes = ["emerald", "dark", "sepia", "ocean"];
       const chosen = validThemes.includes(themeName) ? themeName : "emerald";
       state.uiTheme = chosen;
-
-      document.body.classList.remove("ui-theme-emerald", "ui-theme-dark", "ui-theme-sepia", "ui-theme-ocean");
+      document.body.classList.remove("ui-theme-dark", "ui-theme-sepia", "ui-theme-ocean");
       if (chosen !== "emerald") {
         document.body.classList.add(`ui-theme-${chosen}`);
       }
-
       document.querySelectorAll(".ui-theme-btn").forEach(btn => {
-        if (btn.dataset.uitheme === chosen) {
-          btn.classList.add("border-2", "border-emerald-600", "ring-2", "ring-emerald-500/30");
-          btn.classList.remove("border");
-        } else {
-          btn.classList.remove("border-2", "border-emerald-600", "ring-2", "ring-emerald-500/30");
-          btn.classList.add("border");
-        }
+        const isActive = btn.dataset.uitheme === chosen;
+        btn.classList.toggle("border-2", isActive);
+        btn.classList.toggle("border-emerald-600", isActive);
       });
     }
 
-    document.querySelectorAll(".ui-theme-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        applyUiTheme(btn.dataset.uitheme);
-        showToast(`Tema UI diubah ke mode ${btn.textContent.trim()}.`);
-      });
-    });
-
-    // Smart Search Listeners
-    const searchInput = document.getElementById("smartSearchInput");
-    searchInput.addEventListener("input", (e) => {
-      renderSearchDropdown(searchSurahs(e.target.value));
-    });
-    searchInput.addEventListener("focus", (e) => {
-      renderSearchDropdown(searchSurahs(e.target.value));
-    });
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const matches = searchSurahs(searchInput.value);
-        if (matches.length > 0) {
-          window.selectSurahFromSearch(matches[0].surah.n, matches[0].targetAyah);
-        }
+    window.setColorPreset = (target, hexVal) => {
+      if (target === "arabic") {
+        state.arabicColor = hexVal;
+      } else if (target === "trans") {
+        state.transColor = hexVal;
+      } else if (target === "transEn") {
+        state.transEnColor = hexVal;
+      } else if (target === "bg") {
+        state.bgColor = hexVal;
       }
-    });
-    document.getElementById("toggleSurahDrawerBtn").addEventListener("click", () => {
-      const dd = document.getElementById("searchResultsDropdown");
-      if (dd.classList.contains("hidden")) {
-        renderSearchDropdown(SURAHS_114.map(s => ({ surah: s, targetAyah: null })));
-      } else {
-        dd.classList.add("hidden");
-      }
-    });
-    document.addEventListener("click", (e) => {
-      if (!document.getElementById("smartSearchWrapper").contains(e.target)) {
-        document.getElementById("searchResultsDropdown").classList.add("hidden");
-      }
-      const langWrapper = document.getElementById("langDropdownWrapper");
-      const langMenu = document.getElementById("langDropdownMenu");
-      const langChevron = document.getElementById("langDropdownChevron");
-      if (langWrapper && langMenu && !langWrapper.contains(e.target)) {
-        langMenu.classList.add("hidden");
-        if (langChevron) langChevron.classList.remove("rotate-180");
-      }
-    });
-
-    // Vertical Dropdown Language Toggle
-    const langDropdownBtn = document.getElementById("langDropdownBtn");
-    const langDropdownMenu = document.getElementById("langDropdownMenu");
-    const langDropdownChevron = document.getElementById("langDropdownChevron");
-
-    if (langDropdownBtn && langDropdownMenu) {
-      langDropdownBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isHidden = langDropdownMenu.classList.toggle("hidden");
-        if (langDropdownChevron) {
-          langDropdownChevron.classList.toggle("rotate-180", !isHidden);
-        }
-      });
-    }
-
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.language = btn.dataset.lang;
-        const activeLabelEl = document.getElementById("activeLangLabel");
-        if (activeLabelEl && btn.dataset.label) {
-          activeLabelEl.textContent = `Bahasa: ${btn.dataset.label}`;
-        }
-
-        document.querySelectorAll(".lang-btn").forEach(b => {
-          const isSelected = b.dataset.lang === state.language;
-          b.className = isSelected
-            ? "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 transition-all"
-            : "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all";
-          const checkIcon = b.querySelector(".lang-check");
-          if (checkIcon) {
-            checkIcon.classList.toggle("hidden", !isSelected);
-          }
-        });
-
-        if (langDropdownMenu) langDropdownMenu.classList.add("hidden");
-        if (langDropdownChevron) langDropdownChevron.classList.remove("rotate-180");
-
-        const meta = state.currentSurah;
-        const transTitle = (state.language === "both" || state.language === "both_ms_en")
-          ? `${meta.id} / ${meta.en}`
-          : (state.language === "both_en_id" || state.language === "both_en_ms")
-            ? `${meta.en} / ${meta.id}`
-            : (state.language === "en" ? meta.en : meta.id);
-        document.getElementById("bannerSurahTitle").innerHTML = `${meta.la} <span class="text-emerald-300 font-normal text-lg">(${transTitle})</span>`;
-        renderOpeningCards();
-        renderAyahCards();
-        rebuildSegmentsFromSplits(state.seg.segments);
-        renderTransWordBoundaryEditor();
-        renderSegmentsList();
-        renderLiveSegmentPreview();
-      });
-    });
-
-    // Background Mode Buttons
-    document.querySelectorAll(".bg-mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.bgMode = btn.dataset.bgmode;
-        if (state.bgMode === "black") {
-          state.bgColor = "#000000";
-          state.arabicColor = "#ffffff";
-          state.transColor = "#e2e8f0";
-          state.transEnColor = "#fbbf24";
-        } else if (state.bgMode === "white") {
-          state.bgColor = "#ffffff";
-          state.arabicColor = "#0f172a";
-          state.transColor = "#334155";
-          state.transEnColor = "#065f46";
-        }
-        syncControlsWithState();
-        renderOpeningCards();
-        renderAyahCards();
-        renderLiveSegmentPreview();
-      });
-    });
-
-    // Color Pickers & HEX Sync
-    window.setColorPreset = (target, hex) => {
-      if (target === "arabic") state.arabicColor = hex;
-      if (target === "trans") state.transColor = hex;
-      if (target === "transEn") state.transEnColor = hex;
-      if (target === "bg") state.bgColor = hex;
       syncControlsWithState();
       renderOpeningCards();
       renderAyahCards();
       renderLiveSegmentPreview();
     };
 
-    function bindColorPair(pickerId, hexId, stateKey) {
-      const picker = document.getElementById(pickerId);
-      const hex = document.getElementById(hexId);
-      if (!picker || !hex) return;
-      picker.addEventListener("input", (e) => {
-        state[stateKey] = e.target.value;
-        hex.value = e.target.value.toUpperCase();
-        renderOpeningCards();
-        renderAyahCards();
-        renderLiveSegmentPreview();
-      });
-      hex.addEventListener("change", (e) => {
-        let val = e.target.value.trim();
-        if (!val.startsWith("#")) val = "#" + val;
-        if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-          state[stateKey] = val;
-          picker.value = val;
-          renderOpeningCards();
-          renderAyahCards();
-          renderLiveSegmentPreview();
-        }
-      });
-    }
-    bindColorPair("arabicColorPicker", "arabicColorHex", "arabicColor");
-    bindColorPair("transColorPicker", "transColorHex", "transColor");
-    bindColorPair("transEnColorPicker", "transEnColorHex", "transEnColor");
-    bindColorPair("bgColorPicker", "bgColorHex", "bgColor");
-
-    // Font & Size Controls
-    const arabicFontSelectEl = document.getElementById("arabicFontSelect");
-    if (arabicFontSelectEl) {
-      arabicFontSelectEl.addEventListener("change", (e) => {
-        state.arabicFont = e.target.value;
-        state.ayahs.forEach(a => {
-          const src = getSourceArabicForFont(a, state.arabicFont);
-          if (src) a.arabic = normalizeQuranGlyphs(src, state.arabicFont);
-        });
-        renderOpeningCards();
-        renderAyahCards();
-        if (state.ayahs.length > 0) {
-          initSegmentationForAyah(state.seg.ayahIndex);
-        }
-        renderLiveSegmentPreview();
-      });
-    }
-
-    const arabicWeightSelectEl = document.getElementById("arabicWeightSelect");
-    if (arabicWeightSelectEl) {
-      arabicWeightSelectEl.addEventListener("change", (e) => {
-        state.arabicWeight = e.target.value;
-        renderOpeningCards();
-        renderAyahCards();
-      });
-    }
-
-    const arabicSizeSliderEl = document.getElementById("arabicSizeSlider");
-    if (arabicSizeSliderEl) {
-      arabicSizeSliderEl.addEventListener("input", (e) => {
-        state.arabicSize = parseInt(e.target.value, 10);
-        const valEl = document.getElementById("arabicSizeVal");
-        if (valEl) valEl.textContent = state.arabicSize;
-        renderOpeningCards();
-        renderAyahCards();
-      });
-    }
-
-    const transFontSelectEl = document.getElementById("transFontSelect");
-    if (transFontSelectEl) {
-      transFontSelectEl.addEventListener("change", (e) => {
-        state.transFont = e.target.value;
-        renderOpeningCards();
-        renderAyahCards();
-        renderLiveSegmentPreview();
-      });
-    }
-
-    const transSizeSliderEl = document.getElementById("transSizeSlider");
-    if (transSizeSliderEl) {
-      transSizeSliderEl.addEventListener("input", (e) => {
-        state.transSize = parseInt(e.target.value, 10);
-        const valEl = document.getElementById("transSizeVal");
-        if (valEl) valEl.textContent = state.transSize;
-        renderOpeningCards();
-        renderAyahCards();
-      });
-    }
-
-    const spacingSliderEl = document.getElementById("spacingSlider");
-    if (spacingSliderEl) {
-      spacingSliderEl.addEventListener("input", (e) => {
-        state.spacing = parseInt(e.target.value, 10);
-        const valEl = document.getElementById("spacingVal");
-        if (valEl) valEl.textContent = state.spacing;
-        renderOpeningCards();
-        renderAyahCards();
-      });
-    }
-
-    // Resolution & Ratio Controls
-    function updateDimensionIndicator() {
-      const { width, height } = getExportDimensions();
-      document.getElementById("computedOutputDim").textContent = `${width} × ${height} px`;
-      document.getElementById("sidebarResBadge").textContent = `${state.resolution.toUpperCase()} (${state.aspectRatio})`;
-    }
-
-    document.getElementById("resolutionSelect").addEventListener("change", (e) => {
-      state.resolution = e.target.value;
-      const isCustom = state.resolution === "custom" || state.aspectRatio === "custom";
-      document.getElementById("customDimensionsRow").classList.toggle("hidden", !isCustom);
-      document.getElementById("customDimensionsRow").classList.toggle("grid", isCustom);
-      updateDimensionIndicator();
-    });
-
-    document.getElementById("ratioSelect").addEventListener("change", (e) => {
-      state.aspectRatio = e.target.value;
-      const isCustom = state.resolution === "custom" || state.aspectRatio === "custom";
-      document.getElementById("customDimensionsRow").classList.toggle("hidden", !isCustom);
-      document.getElementById("customDimensionsRow").classList.toggle("grid", isCustom);
-      updateDimensionIndicator();
-    });
-
-    document.getElementById("customWidthInput").addEventListener("input", (e) => {
-      state.customWidth = parseInt(e.target.value, 10) || 1920;
-      updateDimensionIndicator();
-    });
-    document.getElementById("customHeightInput").addEventListener("input", (e) => {
-      state.customHeight = parseInt(e.target.value, 10) || 1080;
-      updateDimensionIndicator();
-    });
-
-    // Preview Size & Zoom Controls
-    document.querySelectorAll(".prev-size-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.previewSize = btn.dataset.prevsize;
-        document.querySelectorAll(".prev-size-btn").forEach(b => {
-          b.className = b.dataset.prevsize === state.previewSize
-            ? "prev-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs"
-            : "prev-size-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600";
-        });
-        renderAyahCards();
-      });
-    });
-
-    document.getElementById("btnZoomIn").addEventListener("click", () => {
-      state.previewZoom = Math.min(1.6, Number((state.previewZoom + 0.1).toFixed(1)));
-      document.getElementById("zoomLevelLabel").textContent = `${Math.round(state.previewZoom * 100)}%`;
-      renderOpeningCards();
-      renderAyahCards();
-    });
-    document.getElementById("btnZoomOut").addEventListener("click", () => {
-      state.previewZoom = Math.max(0.6, Number((state.previewZoom - 0.1).toFixed(1)));
-      document.getElementById("zoomLevelLabel").textContent = `${Math.round(state.previewZoom * 100)}%`;
-      renderOpeningCards();
-      renderAyahCards();
-    });
-    document.getElementById("btnZoomReset").addEventListener("click", () => {
-      state.previewZoom = 1.0;
-      document.getElementById("zoomLevelLabel").textContent = "100%";
-      renderOpeningCards();
-      renderAyahCards();
-    });
-
     function syncControlsWithState() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
-      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      const setText = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
 
       setVal("arabicColorPicker", state.arabicColor);
       setVal("arabicColorHex", state.arabicColor.toUpperCase());
@@ -4420,35 +4433,280 @@
       setVal("transEnColorHex", state.transEnColor.toUpperCase());
       setVal("bgColorPicker", state.bgColor);
       setVal("bgColorHex", state.bgColor.toUpperCase());
+
       setVal("arabicFontSelect", state.arabicFont);
       setVal("arabicSizeSlider", state.arabicSize);
-      setTxt("arabicSizeVal", state.arabicSize);
+      setText("arabicSizeVal", state.arabicSize);
       setVal("arabicWeightSelect", state.arabicWeight);
+
       setVal("transFontSelect", state.transFont);
       setVal("transSizeSlider", state.transSize);
-      setTxt("transSizeVal", state.transSize);
+      setText("transSizeVal", state.transSize);
       setVal("spacingSlider", state.spacing);
-      setTxt("spacingVal", state.spacing);
+      setText("spacingVal", state.spacing);
+
       setVal("resolutionSelect", state.resolution);
       setVal("ratioSelect", state.aspectRatio);
+      setVal("customWidthInput", state.customWidth);
+      setVal("customHeightInput", state.customHeight);
 
-      const bgRow = document.getElementById("bgColorControlRow");
-      if (bgRow) bgRow.classList.toggle("opacity-40", state.bgMode === "transparent");
+      const customRow = document.getElementById("customDimensionsRow");
+      if (customRow) {
+        const isCustom = state.resolution === "custom" || state.aspectRatio === "custom";
+        customRow.classList.toggle("hidden", !isCustom);
+        customRow.classList.toggle("grid", isCustom);
+      }
+
+      const bgColorRow = document.getElementById("bgColorControlRow");
+      if (bgColorRow) {
+        bgColorRow.classList.toggle("opacity-40", state.bgMode === "transparent");
+      }
 
       document.querySelectorAll(".bg-mode-btn").forEach(btn => {
-        if (btn.dataset.bgmode === state.bgMode) {
-          btn.classList.add("border-2", "border-emerald-600");
-        } else {
-          btn.classList.remove("border-2", "border-emerald-600");
-        }
+        const active = btn.dataset.bgmode === state.bgMode;
+        btn.classList.toggle("border-2", active);
+        btn.classList.toggle("border-emerald-600", active);
       });
 
-      updateDimensionIndicator();
+      const { width, height } = getExportDimensions();
+      setText("computedOutputDim", `${width} × ${height} px`);
+      setText("sidebarResBadge", `${state.resolution.toUpperCase()} (${state.aspectRatio})`);
     }
 
-    // =========================================================================
-    // 16. INITIALIZATION ON LOAD
-    // =========================================================================
+    // Bind Navigation, Search, Language, Theme & Visual Control Listeners
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.nav));
+    });
+
+    document.querySelectorAll(".ui-theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyUiTheme(btn.dataset.uitheme));
+    });
+
+    const searchInputEl = document.getElementById("smartSearchInput");
+    const toggleSurahBtnEl = document.getElementById("toggleSurahDrawerBtn");
+    const searchDropdownEl = document.getElementById("searchResultsDropdown");
+
+    if (searchInputEl) {
+      searchInputEl.addEventListener("input", (e) => {
+        renderSearchDropdown(searchSurahs(e.target.value));
+      });
+      searchInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const results = searchSurahs(e.target.value);
+          if (results.length > 0) {
+            window.selectSurahFromSearch(results[0].surah.n, results[0].targetAyah);
+          }
+        }
+      });
+    }
+
+    if (toggleSurahBtnEl && searchDropdownEl) {
+      toggleSurahBtnEl.addEventListener("click", () => {
+        if (searchDropdownEl.classList.contains("hidden")) {
+          renderSearchDropdown(searchSurahs(""));
+        } else {
+          searchDropdownEl.classList.add("hidden");
+        }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const searchWrap = document.getElementById("smartSearchWrapper");
+      if (searchWrap && searchDropdownEl && !searchWrap.contains(e.target)) {
+        searchDropdownEl.classList.add("hidden");
+      }
+      const langWrap = document.getElementById("langDropdownWrapper");
+      const langMenu = document.getElementById("langDropdownMenu");
+      if (langWrap && langMenu && !langWrap.contains(e.target)) {
+        langMenu.classList.add("hidden");
+      }
+    });
+
+    const langDropdownBtn = document.getElementById("langDropdownBtn");
+    const langDropdownMenu = document.getElementById("langDropdownMenu");
+    if (langDropdownBtn && langDropdownMenu) {
+      langDropdownBtn.addEventListener("click", () => {
+        langDropdownMenu.classList.toggle("hidden");
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.language = btn.dataset.lang;
+        const lbl = document.getElementById("activeLangLabel");
+        if (lbl) lbl.textContent = `Bahasa: ${btn.dataset.label}`;
+
+        document.querySelectorAll(".lang-btn").forEach(b => {
+          const active = b.dataset.lang === state.language;
+          b.className = active
+            ? "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 transition-all"
+            : "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all";
+          const checkIcon = b.querySelector(".lang-check");
+          if (checkIcon) checkIcon.classList.toggle("hidden", !active);
+        });
+
+        if (langDropdownMenu) langDropdownMenu.classList.add("hidden");
+        renderOpeningCards();
+        renderAyahCards();
+        rebuildSegmentsFromSplits();
+        renderTransWordBoundaryEditor();
+        renderSegmentsList();
+        renderLiveSegmentPreview();
+      });
+    });
+
+    document.querySelectorAll(".bg-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.bgMode = btn.dataset.bgmode;
+        if (state.bgMode === "black") {
+          state.bgColor = "#000000";
+          state.arabicColor = "#ffffff";
+          state.transColor = "#e2e8f0";
+        } else if (state.bgMode === "white") {
+          state.bgColor = "#ffffff";
+          state.arabicColor = "#0f172a";
+          state.transColor = "#334155";
+        }
+        syncControlsWithState();
+        renderOpeningCards();
+        renderAyahCards();
+        renderLiveSegmentPreview();
+      });
+    });
+
+    const bindColorPair = (pickerId, hexId, stateKey) => {
+      const picker = document.getElementById(pickerId);
+      const hex = document.getElementById(hexId);
+      if (picker) {
+        picker.addEventListener("input", (e) => {
+          state[stateKey] = e.target.value;
+          if (hex) hex.value = e.target.value.toUpperCase();
+          renderOpeningCards();
+          renderAyahCards();
+          renderLiveSegmentPreview();
+        });
+      }
+      if (hex) {
+        hex.addEventListener("change", (e) => {
+          const val = e.target.value.trim();
+          if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+            state[stateKey] = val;
+            if (picker) picker.value = val;
+            renderOpeningCards();
+            renderAyahCards();
+            renderLiveSegmentPreview();
+          }
+        });
+      }
+    };
+
+    bindColorPair("arabicColorPicker", "arabicColorHex", "arabicColor");
+    bindColorPair("transColorPicker", "transColorHex", "transColor");
+    bindColorPair("transEnColorPicker", "transEnColorHex", "transEnColor");
+    bindColorPair("bgColorPicker", "bgColorHex", "bgColor");
+
+    const bindInputControl = (id, handler) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", handler);
+    };
+
+    bindInputControl("arabicFontSelect", (e) => {
+      state.arabicFont = e.target.value;
+      state.ayahs.forEach(a => {
+        a.arabic = normalizeQuranGlyphs(getSourceArabicForFont(a, state.arabicFont), state.arabicFont);
+      });
+      renderOpeningCards();
+      renderAyahCards();
+      if (state.ayahs.length > 0) {
+        initSegmentationForAyah(state.seg.ayahIndex, state.seg.splitAfterIndices, state.seg.segments, state.seg.transSplitAfterIndices, state.seg.transEnSplitAfterIndices, state.seg.transMsSplitAfterIndices);
+      }
+    });
+
+    bindInputControl("arabicSizeSlider", (e) => {
+      state.arabicSize = parseInt(e.target.value, 10) || 46;
+      syncControlsWithState();
+      renderOpeningCards();
+      renderAyahCards();
+      renderLiveSegmentPreview();
+    });
+
+    bindInputControl("arabicWeightSelect", (e) => {
+      state.arabicWeight = e.target.value;
+      renderAyahCards();
+      renderLiveSegmentPreview();
+    });
+
+    bindInputControl("transFontSelect", (e) => {
+      state.transFont = e.target.value;
+      renderOpeningCards();
+      renderAyahCards();
+      renderLiveSegmentPreview();
+    });
+
+    bindInputControl("transSizeSlider", (e) => {
+      state.transSize = parseInt(e.target.value, 10) || 18;
+      syncControlsWithState();
+      renderOpeningCards();
+      renderAyahCards();
+      renderLiveSegmentPreview();
+    });
+
+    bindInputControl("spacingSlider", (e) => {
+      state.spacing = parseInt(e.target.value, 10) || 8;
+      syncControlsWithState();
+      renderOpeningCards();
+      renderAyahCards();
+    });
+
+    bindInputControl("resolutionSelect", (e) => {
+      state.resolution = e.target.value;
+      syncControlsWithState();
+    });
+
+    bindInputControl("ratioSelect", (e) => {
+      state.aspectRatio = e.target.value;
+      syncControlsWithState();
+    });
+
+    bindInputControl("customWidthInput", (e) => {
+      state.customWidth = parseInt(e.target.value, 10) || 1920;
+      syncControlsWithState();
+    });
+
+    bindInputControl("customHeightInput", (e) => {
+      state.customHeight = parseInt(e.target.value, 10) || 1080;
+      syncControlsWithState();
+    });
+
+    document.querySelectorAll(".prev-size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.previewSize = btn.dataset.prevsize;
+        document.querySelectorAll(".prev-size-btn").forEach(b => {
+          b.className = b.dataset.prevsize === state.previewSize
+            ? "prev-size-btn px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-800 shadow-xs"
+            : "prev-size-btn px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-600";
+        });
+        renderAyahCards();
+      });
+    });
+
+    const updateZoomUi = () => {
+      const lbl = document.getElementById("zoomLevelLabel");
+      if (lbl) lbl.textContent = `${Math.round(state.previewZoom * 100)}%`;
+      renderOpeningCards();
+      renderAyahCards();
+    };
+
+    const btnZoomOut = document.getElementById("btnZoomOut");
+    const btnZoomIn = document.getElementById("btnZoomIn");
+    const btnZoomReset = document.getElementById("btnZoomReset");
+    if (btnZoomOut) btnZoomOut.addEventListener("click", () => { state.previewZoom = Math.max(0.5, Number((state.previewZoom - 0.1).toFixed(1))); updateZoomUi(); });
+    if (btnZoomIn) btnZoomIn.addEventListener("click", () => { state.previewZoom = Math.min(1.8, Number((state.previewZoom + 0.1).toFixed(1))); updateZoomUi(); });
+    if (btnZoomReset) btnZoomReset.addEventListener("click", () => { state.previewZoom = 1.0; updateZoomUi(); });
+
+    window.addEventListener("resize", syncStickyHeaderOffset);
+
     window.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       loadLocalStudioData();
@@ -4457,6 +4715,12 @@
       syncControlsWithState();
       renderTemplatesAndProjects();
       loadSurah(1);
+
+      syncStickyHeaderOffset();
+      const headerEl = document.getElementById("appStickyHeader");
+      if (headerEl && "ResizeObserver" in window) {
+        new ResizeObserver(syncStickyHeaderOffset).observe(headerEl);
+      }
     });
   </script>
 </body>
