@@ -423,6 +423,10 @@
           <i data-lucide="layers" class="w-4 h-4"></i>
           <span>Proyek & Template</span>
         </button>
+        <button data-nav="tutorial" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>Panduan Penggunaan</span>
+        </button>
 
         <!-- Pilihan Tema UI Aplikasi -->
         <div class="pt-3 mt-3 border-t border-slate-200/80 px-2 space-y-2">
@@ -501,17 +505,21 @@
 
     <!-- MOBILE BOTTOM NAVIGATION BAR -->
     <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 px-2 py-1.5 flex items-center justify-around shadow-lg">
-      <button data-nav="studio" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[72px] py-1.5 px-3 rounded-xl text-emerald-800 font-semibold text-[11px] active:scale-95 transition-transform">
+      <button data-nav="studio" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[68px] py-1.5 px-2.5 rounded-xl text-emerald-800 font-semibold text-[11px] active:scale-95 transition-transform">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
         <span>Studio</span>
       </button>
-      <button data-nav="segmentation" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[72px] py-1.5 px-3 rounded-xl text-slate-500 font-medium text-[11px] active:scale-95 transition-transform">
+      <button data-nav="segmentation" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[68px] py-1.5 px-2.5 rounded-xl text-slate-500 font-medium text-[11px] active:scale-95 transition-transform">
         <i data-lucide="scissors" class="w-5 h-5"></i>
         <span>Segmen</span>
       </button>
-      <button data-nav="templates" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[72px] py-1.5 px-3 rounded-xl text-slate-500 font-medium text-[11px] active:scale-95 transition-transform">
+      <button data-nav="templates" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[68px] py-1.5 px-2.5 rounded-xl text-slate-500 font-medium text-[11px] active:scale-95 transition-transform">
         <i data-lucide="layers" class="w-5 h-5"></i>
         <span>Template</span>
+      </button>
+      <button data-nav="tutorial" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 min-w-[68px] py-1.5 px-2.5 rounded-xl text-slate-500 font-medium text-[11px] active:scale-95 transition-transform">
+        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        <span>Panduan</span>
       </button>
     </nav>
 
@@ -612,6 +620,17 @@
 
           <!-- Quick Language & Batch Download Actions -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <!-- Quick Tutorial Guide Trigger -->
+            <button
+              type="button"
+              onclick="window.openGuidedTour()"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold transition-all"
+              title="Mulai tur interaktif cara penggunaan aplikasi"
+            >
+              <i data-lucide="help-circle" class="w-4 h-4 text-emerald-800"></i>
+              <span>Panduan</span>
+            </button>
+
             <!-- Vertical Dropdown Language Selector -->
             <div class="relative" id="langDropdownWrapper">
               <button
@@ -1563,6 +1582,171 @@
         </section>
       </main>
 
+      <!-- =================================================================== -->
+      <!-- VIEW 4: PANDUAN PENGGUNAAN & TUTORIAL INTERAKTIF                    -->
+      <!-- =================================================================== -->
+      <main id="view-tutorial" class="view-section hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                <span>PANDUAN LENGKAP QURANIC TEKS PRO</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Cara Menggunakan QURANIC TEKS Studio</h2>
+              <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                Pelajari langkah cepat membuat gambar teks Al-Qur'an & terjemahan berlatar transparan hingga resolusi 4K, memotong segmen bacaan murottal, serta mengekspor satu surat penuh—sangat ringan di laptop maupun HP.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onclick="window.openGuidedTour()"
+                class="px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition-all"
+              >
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                <span>Mulai Tur Interaktif</span>
+              </button>
+              <button
+                type="button"
+                onclick="window.switchView('studio')"
+                class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 border border-white/15 transition-all"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Studio</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 Langkah Praktis Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Step 1 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">01</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Navigasi Cepat</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Cari Surat & Lompat Ayat Instan</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Ketik nama atau nomor surat beserta nomor ayat di kolom pencarian atas (contoh: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono">Al-Baqarah 255</code> atau <code class="px-1.5 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono">36:58</code>), atau gunakan menu <strong>Lompat Ayat</strong> yang selalu menempel saat menggulir layar.
+              </p>
+            </div>
+            <button type="button" onclick="window.runTutorialAction('search')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span>Coba Pencarian Surat</span>
+            </button>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">02</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Multi-Bahasa</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Pilih Bahasa Terjemahan</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Klik menu <strong>Bahasa</strong> di bilah atas untuk memilih <strong>Indonesia (ID)</strong>, <strong>Melayu/Malaysia (MY)</strong>, <strong>English (EN)</strong>, mode dua bahasa sekaligus (<strong>ID + EN</strong>, <strong>MY + EN</strong>), atau <strong>Ayat Arab Saja</strong>.
+              </p>
+            </div>
+            <button type="button" onclick="window.runTutorialAction('language')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+              <span>Buka Daftar Bahasa</span>
+            </button>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">03</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Kustomisasi Visual</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Atur Font Mushaf, Warna & 4K</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pilih mode background <strong>Transparent</strong> (untuk video editing CapCut/Premiere), atur font <strong>Uthmanic Hafs</strong> atau <strong>IndoPak Asia</strong>, serta resolusi hingga <strong>4K Ultra HD</strong> dengan rasio <strong>16:9</strong> maupun <strong>9:16</strong>.
+              </p>
+            </div>
+            <button type="button" onclick="window.runTutorialAction('controls')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span>Buka Pengaturan Visual</span>
+            </button>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">04</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Smart Segmentation</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Potong Ayat Per Napas Murottal</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Klik <strong>Potong Segmen</strong> pada ayat panjang, lalu klik pemisah <code class="px-1.5 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono">|</code> di antara kata Arab dan terjemahan. Anda tetap bisa mengatur font & warna langsung di dalam tab Segmentasi!
+              </p>
+            </div>
+            <button type="button" onclick="window.runTutorialAction('segmentation')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="scissors" class="w-3.5 h-3.5"></i>
+              <span>Buka Smart Segmentation</span>
+            </button>
+          </article>
+
+          <!-- Step 5 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">05</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Ekspor Cepat</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Download Satuan atau 1 Surat Full</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Unduh <strong>Ta'awudz</strong>, <strong>Bismillah</strong>, atau masing-masing ayat melalui tombol <strong>Download PNG</strong> / <strong>Copy Image</strong>, atau klik <strong>DOWNLOAD SEMUA AYAT</strong> di pojok kanan atas untuk mengemas 1 surat ke dalam ZIP/folder.
+              </p>
+            </div>
+            <button type="button" onclick="window.switchView('studio')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
+              <span>Lihat Kartu Ekspor Ayat</span>
+            </button>
+          </article>
+
+          <!-- Step 6 -->
+          <article class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between gap-4 hover:border-emerald-300 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-400 font-bold text-xs flex items-center justify-center">06</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Cloud & Template</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900">Simpan Template & Supabase Sync</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Simpan preset desain favorit Anda agar dapat digunakan ulang kapan saja, dan hubungkan <strong>Supabase Cloud Sync</strong> di menu <strong>Proyek & Template</strong> agar data tersinkronisasi antara laptop dan HP.
+              </p>
+            </div>
+            <button type="button" onclick="window.switchView('templates')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+              <span>Buka Proyek & Template</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- Tips Workflow Video Editing -->
+        <section class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="lightbulb" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-emerald-950">Tips Pro untuk Editor Video (CapCut, Premiere Pro, Alight Motion)</h4>
+              <p class="text-xs text-emerald-900/85 mt-0.5 leading-relaxed">
+                Gunakan mode background <strong>Transparent</strong> dengan resolusi <strong>1080p</strong> atau <strong>4K</strong> dan rasio <strong>9:16</strong> (untuk Reels/Shorts) atau <strong>16:9</strong> (untuk YouTube). Gambar PNG akan langsung memiliki latar bening siap tempel di atas video latar pemandangan atau rekaman qari!
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
       <!-- GLOBAL LICENSED FOOTER -->
       <footer class="mt-auto border-t border-slate-200/80 bg-white/80 px-4 sm:px-6 py-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -1582,6 +1766,53 @@
         </div>
       </footer>
 
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- INTERACTIVE QUICK GUIDED TOUR MODAL                                     -->
+  <!-- ======================================================================= -->
+  <div id="guidedTourModal" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-emerald-950 to-emerald-800 px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="tourStepBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px]">Langkah 1 dari 5</span>
+          <span class="text-xs font-semibold text-emerald-200">Tur Cepat Studio</span>
+        </div>
+        <button type="button" onclick="window.closeGuidedTour()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Tutup Tur">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-center shrink-0">
+            <i id="tourStepIcon" data-lucide="search" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="tourStepTitle" class="text-base font-bold text-slate-900">1. Cari Surat & Lompat Ayat</h3>
+            <p id="tourStepDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Ketik nama surat dan nomor ayat di bilah pencarian atas (misal: Al-Mulk 1 atau 2:255) untuk langsung membuka ayat tersebut.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step Progress Dots -->
+        <div id="tourStepDots" class="flex items-center justify-center gap-1.5 pt-1"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnTourPrev" onclick="window.prevTourStep()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+            Sebelumnya
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.openFullTutorialFromTour()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold">
+              Panduan Lengkap
+            </button>
+            <button type="button" id="btnTourNext" onclick="window.nextTourStep()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+              Lanjut
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4375,6 +4606,151 @@
         }
       }
     }
+    window.switchView = switchView;
+
+    // =========================================================================
+    // 15. INTERACTIVE TUTORIAL & GUIDED TOUR SYSTEM
+    // =========================================================================
+    const TOUR_STEPS = [
+      {
+        title: "1. Cari Surat & Lompat Ayat Instan",
+        desc: "Gunakan kolom pencarian di atas (contoh: 'Al-Baqarah 255' atau '36:58') atau menu 'Lompat Ayat' yang selalu menempel di layar untuk berpindah ayat dengan cepat.",
+        icon: "search",
+        view: "studio",
+        highlightId: "smartSearchWrapper"
+      },
+      {
+        title: "2. Pilih Bahasa Terjemahan (ID / MY / EN)",
+        desc: "Klik tombol 'Bahasa' di bilah atas untuk memilih terjemahan Indonesia, Melayu (Malaysia), English, kombinasi dua bahasa sekaligus, atau Ayat Arab Saja.",
+        icon: "languages",
+        view: "studio",
+        highlightId: "langDropdownWrapper"
+      },
+      {
+        title: "3. Atur Font Mushaf, Warna & Background Transparan",
+        desc: "Buka 'Pengaturan Visual & Ekspor' (di sisi kiri pada laptop atau tombol melayang di HP) untuk memilih mode Transparent, font Uthmanic Hafs / IndoPak Asia, serta resolusi hingga 4K.",
+        icon: "sliders-horizontal",
+        view: "studio",
+        highlightId: "studioControlsAside"
+      },
+      {
+        title: "4. Potong Segmen Bacaan (Smart Segmentation)",
+        desc: "Pada ayat panjang, klik tombol 'Potong Segmen' lalu klik pemisah '|' di antara kata Arab & terjemahan. Panel pengaturan visual tetap bisa dibuka langsung di tab Segmentasi!",
+        icon: "scissors",
+        view: "segmentation",
+        highlightId: "wordBoundaryEditorBox"
+      },
+      {
+        title: "5. Download PNG Satuan atau 1 Surat Penuh",
+        desc: "Klik 'Download PNG' di tiap kartu ayat untuk unduhan satuan, atau klik 'DOWNLOAD SEMUA AYAT' di kanan atas untuk mengunduh satu surat penuh dalam paket ZIP/folder.",
+        icon: "download-cloud",
+        view: "studio",
+        highlightId: "btnDownloadAllSurah"
+      }
+    ];
+
+    let currentTourIdx = 0;
+    let lastHighlightedEl = null;
+
+    function clearTourHighlight() {
+      if (lastHighlightedEl) {
+        lastHighlightedEl.classList.remove("ring-4", "ring-amber-400", "rounded-2xl");
+        lastHighlightedEl = null;
+      }
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[currentTourIdx];
+      if (!step) return;
+
+      switchView(step.view);
+      clearTourHighlight();
+
+      if (step.highlightId) {
+        const el = document.getElementById(step.highlightId);
+        if (el) {
+          if (step.highlightId === "studioControlsAside") {
+            window.toggleControlsPanel(true);
+          }
+          el.classList.add("ring-4", "ring-amber-400", "rounded-2xl");
+          lastHighlightedEl = el;
+        }
+      }
+
+      document.getElementById("tourStepBadge").textContent = `Langkah ${currentTourIdx + 1} dari ${TOUR_STEPS.length}`;
+      document.getElementById("tourStepTitle").textContent = step.title;
+      document.getElementById("tourStepDesc").textContent = step.desc;
+      const iconEl = document.getElementById("tourStepIcon");
+      if (iconEl) iconEl.setAttribute("data-lucide", step.icon);
+
+      const dotsEl = document.getElementById("tourStepDots");
+      if (dotsEl) {
+        dotsEl.innerHTML = TOUR_STEPS.map((_, i) => `
+          <span class="h-1.5 rounded-full transition-all ${i === currentTourIdx ? "w-6 bg-emerald-700" : "w-1.5 bg-slate-300"}"></span>
+        `).join("");
+      }
+
+      const prevBtn = document.getElementById("btnTourPrev");
+      const nextBtn = document.getElementById("btnTourNext");
+      if (prevBtn) prevBtn.disabled = currentTourIdx === 0;
+      if (prevBtn) prevBtn.classList.toggle("opacity-40", currentTourIdx === 0);
+      if (nextBtn) nextBtn.textContent = currentTourIdx === TOUR_STEPS.length - 1 ? "Selesai" : "Lanjut";
+
+      lucide.createIcons();
+    }
+
+    window.openGuidedTour = () => {
+      currentTourIdx = 0;
+      document.getElementById("guidedTourModal").classList.remove("hidden");
+      renderTourStep();
+    };
+
+    window.closeGuidedTour = () => {
+      clearTourHighlight();
+      document.getElementById("guidedTourModal").classList.add("hidden");
+    };
+
+    window.nextTourStep = () => {
+      if (currentTourIdx < TOUR_STEPS.length - 1) {
+        currentTourIdx++;
+        renderTourStep();
+      } else {
+        window.closeGuidedTour();
+        showToast("Tur panduan selesai! Selamat berkarya dengan QURANIC TEKS Pro.");
+      }
+    };
+
+    window.prevTourStep = () => {
+      if (currentTourIdx > 0) {
+        currentTourIdx--;
+        renderTourStep();
+      }
+    };
+
+    window.openFullTutorialFromTour = () => {
+      window.closeGuidedTour();
+      switchView("tutorial");
+    };
+
+    window.runTutorialAction = (action) => {
+      if (action === "search") {
+        switchView("studio");
+        const inp = document.getElementById("smartSearchInput");
+        if (inp) {
+          inp.focus();
+          renderSearchDropdown(searchSurahs(""));
+        }
+      } else if (action === "language") {
+        switchView("studio");
+        const menu = document.getElementById("langDropdownMenu");
+        if (menu) menu.classList.remove("hidden");
+      } else if (action === "controls") {
+        switchView("studio");
+        window.toggleControlsPanel(true);
+      } else if (action === "segmentation") {
+        switchView("segmentation");
+      }
+    };
 
     function syncStickyHeaderOffset() {
       const headerEl = document.getElementById("appStickyHeader");
