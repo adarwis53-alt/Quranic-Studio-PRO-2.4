@@ -746,7 +746,7 @@
         <div id="studioMainLayout" class="flex flex-col lg:flex-row items-start justify-start gap-6 w-full">
 
           <!-- SHARED LEFT STICKY COLUMN (DESKTOP) / BOTTOM-SHEET DRAWER (MOBILE < LG) -->
-          <aside id="studioControlsAside" class="hidden lg:block fixed lg:static inset-x-0 bottom-0 z-[60] lg:z-auto max-h-[82vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[330px] xl:w-[355px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs transition-all duration-300 pb-6 lg:pb-0">
+          <aside id="studioControlsAside" class="hidden lg:hidden fixed lg:static inset-x-0 bottom-0 z-[60] lg:z-auto max-h-[82vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[330px] xl:w-[355px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs transition-all duration-300 pb-6 lg:pb-0">
             <!-- Mobile Bottom-Sheet Drag Handle -->
             <div class="lg:hidden flex justify-center pt-2.5 pb-1 bg-slate-50/90">
               <span class="w-10 h-1.5 rounded-full bg-slate-300"></span>
@@ -954,7 +954,7 @@
                   type="button"
                   id="btnOpenControlsPanel"
                   onclick="window.toggleControlsPanel(true)"
-                  class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-xs transition-all"
+                  class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-xs transition-all"
                   title="Buka kembali panel pengaturan visual & ekspor"
                 >
                   <i data-lucide="panel-left-open" class="w-3.5 h-3.5 text-amber-400"></i>
@@ -4545,15 +4545,19 @@
       const aside = document.getElementById("studioControlsAside");
       const backdrop = document.getElementById("mobileControlsBackdrop");
       if (aside && backdrop) {
-        if (chosen === "mobile") {
-          aside.classList.add("hidden");
-          aside.style.display = "";
-          backdrop.classList.add("hidden");
-        } else {
-          aside.classList.remove("hidden", "lg:hidden");
-          aside.style.display = "";
-          backdrop.classList.add("hidden");
-        }
+        aside.classList.add("hidden", "lg:hidden");
+        aside.style.display = "none";
+        backdrop.classList.add("hidden");
+      }
+
+      const openStudioBtn = document.getElementById("btnOpenControlsPanel");
+      const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
+      if (openStudioBtn) {
+        openStudioBtn.classList.remove("hidden");
+        openStudioBtn.classList.add("lg:inline-flex");
+      }
+      if (openSegBtn) {
+        openSegBtn.classList.remove("hidden");
       }
 
       if (!silent) {
