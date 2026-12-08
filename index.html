@@ -419,14 +419,16 @@
           <i data-lucide="scissors" class="w-4 h-4"></i>
           <span>Smart Segmentation</span>
         </button>
-        <button data-nav="templates" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
-          <i data-lucide="layers" class="w-4 h-4"></i>
-          <span>Proyek & Template</span>
-        </button>
-        <button data-nav="tutorial" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
-          <i data-lucide="book-open-check" class="w-4 h-4"></i>
-          <span>Panduan Penggunaan</span>
-        </button>
+        <div class="pt-1.5 mt-1.5 border-t border-slate-100 space-y-1.5">
+          <button data-nav="templates" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Proyek & Template</span>
+          </button>
+          <button data-nav="tutorial" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>Panduan Penggunaan</span>
+          </button>
+        </div>
 
         <!-- Pilihan Tema UI Aplikasi -->
         <div class="pt-3 mt-3 border-t border-slate-200/80 px-2 space-y-2">
@@ -620,17 +622,6 @@
 
           <!-- Quick Language & Batch Download Actions -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-            <!-- Quick Tutorial Guide Trigger -->
-            <button
-              type="button"
-              onclick="window.openGuidedTour()"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-bold transition-all"
-              title="Mulai tur interaktif cara penggunaan aplikasi"
-            >
-              <i data-lucide="help-circle" class="w-4 h-4 text-emerald-800"></i>
-              <span>Panduan</span>
-            </button>
-
             <!-- Vertical Dropdown Language Selector -->
             <div class="relative" id="langDropdownWrapper">
               <button
