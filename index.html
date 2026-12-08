@@ -351,6 +351,7 @@
       align-items: flex-start !important;
     }
     body.device-mode-desktop #studioControlsAside:not(.hidden) {
+      display: block !important;
       position: sticky !important;
       top: 76px !important;
       left: auto !important;
@@ -4503,53 +4504,33 @@
       if (!aside) return;
 
       const isMobile = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth < 1024);
-      const currentlyOpen = isMobile
-        ? !aside.classList.contains("hidden")
-        : aside.style.display !== "none" && !aside.classList.contains("lg:hidden");
+      const currentlyOpen = !aside.classList.contains("hidden") && (isMobile || !aside.classList.contains("lg:hidden")) && aside.style.display !== "none";
       const nextOpen = forceOpen !== null ? Boolean(forceOpen) : !currentlyOpen;
 
       if (isMobile) {
         aside.classList.toggle("hidden", !nextOpen);
-        aside.style.display = nextOpen ? "block" : "";
+        aside.style.display = nextOpen ? "block" : "none";
         if (backdrop) backdrop.classList.toggle("hidden", !nextOpen);
       } else {
+        aside.classList.toggle("hidden", !nextOpen);
         aside.classList.toggle("lg:hidden", !nextOpen);
-        aside.style.display = nextOpen ? "" : "none";
+        aside.style.display = nextOpen ? "block" : "none";
         if (backdrop) backdrop.classList.add("hidden");
       }
 
-      if (openStudioBtn) openStudioBtn.classList.toggle("hidden", nextOpen);
+      if (openStudioBtn) {
+        openStudioBtn.classList.toggle("hidden", nextOpen);
+        if (!nextOpen) {
+          openStudioBtn.classList.add("lg:inline-flex");
+        } else {
+          openStudioBtn.classList.remove("lg:inline-flex");
+        }
+      }
       if (openSegBtn) openSegBtn.classList.toggle("hidden", nextOpen && !isMobile);
     };
 
     window.applyDeviceMode = (modeName, silent = false) => {
-      const validModes = ["auto", "mobile", "desktop"];
-      const chosen = validModes.includes(modeName) ? modeName : "auto";
-      state.deviceMode = chosen;
-
-      document.body.classList.remove("device-mode-mobile", "device-mode-desktop");
-      if (chosen === "mobile") {
-        document.body.classList.add("device-mode-mobile");
-      } else if (chosen === "desktop") {
-        document.body.classList.add("device-mode-desktop");
-      }
-
-      document.querySelectorAll(".device-mode-btn").forEach(btn => {
-        const isActive = btn.dataset.devicemode === chosen;
-        btn.classList.toggle("bg-white", isActive);
-        btn.classList.toggle("text-emerald-800", isActive);
-        btn.classList.toggle("shadow-xs", isActive);
-        btn.classList.toggle("text-slate-600", !isActive);
-      });
-
-      const aside = document.getElementById("studioControlsAside");
-      const backdrop = document.getElementById("mobileControlsBackdrop");
-      if (aside && backdrop) {
-        aside.classList.add("hidden", "lg:hidden");
-        aside.style.display = "none";
-        backdrop.classList.add("hidden");
-      }
-
+// ... existing code ... -->
       const openStudioBtn = document.getElementById("btnOpenControlsPanel");
       const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
       if (openStudioBtn) {
