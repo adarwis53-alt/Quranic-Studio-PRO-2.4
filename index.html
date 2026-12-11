@@ -242,6 +242,33 @@
       }
     }
 
+    /* Smooth & Responsive Visual Settings Drawer / Sidebar */
+    #studioControlsAside {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      will-change: transform, opacity;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, box-shadow 0.3s ease;
+    }
+    #studioControlsAside.panel-entering-mobile {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    #studioControlsAside.panel-entering-desktop {
+      transform: translateX(-18px);
+      opacity: 0;
+    }
+    #mobileControlsBackdrop {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    #mobileControlsBackdrop.backdrop-entering {
+      opacity: 0;
+    }
+    .size-stepper-btn {
+      touch-action: manipulation;
+      user-select: none;
+    }
+
     /* Forced Device Layout Modes (HP vs Laptop) */
     body.device-mode-mobile {
       background-color: #cbd5e1 !important;
@@ -300,7 +327,7 @@
     body.device-mode-mobile #studioControlsAside:not(.hidden) {
       position: fixed !important;
       left: 50% !important;
-      transform: translateX(-50%) !important;
+      transform: translateX(-50%) translateY(0) !important;
       bottom: 1.5rem !important;
       top: auto !important;
       width: calc(100% - 2.5rem) !important;
@@ -309,6 +336,10 @@
       border-radius: 1.5rem !important;
       z-index: 60 !important;
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28) !important;
+    }
+    body.device-mode-mobile #studioControlsAside.panel-entering-mobile {
+      transform: translateX(-50%) translateY(100%) !important;
+      opacity: 0 !important;
     }
     body.device-mode-mobile #btnFloatingControlsJump,
     body.device-mode-mobile #btnFloatingControlsJumpSeg {
@@ -747,10 +778,10 @@
         <div id="studioMainLayout" class="flex flex-col lg:flex-row items-start justify-start gap-6 w-full">
 
           <!-- SHARED LEFT STICKY COLUMN (DESKTOP) / BOTTOM-SHEET DRAWER (MOBILE < LG) -->
-          <aside id="studioControlsAside" class="hidden lg:hidden fixed lg:static inset-x-0 bottom-0 z-[60] lg:z-auto max-h-[82vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[330px] xl:w-[355px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs transition-all duration-300 pb-6 lg:pb-0">
+          <aside id="studioControlsAside" class="hidden lg:hidden fixed lg:static inset-x-0 bottom-0 z-[60] lg:z-auto max-h-[84vh] lg:max-h-[calc(100vh-92px)] overflow-y-auto w-full lg:w-[340px] xl:w-[360px] shrink-0 lg:sticky lg:top-[76px] bg-white rounded-t-3xl lg:rounded-2xl border-t lg:border border-slate-200/90 shadow-2xl lg:shadow-xs pb-6 lg:pb-0">
             <!-- Mobile Bottom-Sheet Drag Handle -->
-            <div class="lg:hidden flex justify-center pt-2.5 pb-1 bg-slate-50/90">
-              <span class="w-10 h-1.5 rounded-full bg-slate-300"></span>
+            <div onclick="window.toggleControlsPanel(false)" class="lg:hidden flex justify-center pt-2.5 pb-1 bg-slate-50/90 cursor-pointer" title="Ketuk untuk menutup">
+              <span class="w-11 h-1.5 rounded-full bg-slate-300"></span>
             </div>
             <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10 backdrop-blur-xs">
               <div class="flex items-center gap-2">
@@ -758,15 +789,15 @@
                 <h2 class="text-xs sm:text-sm font-bold text-slate-800">Pengaturan Visual & Ekspor</h2>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="btnSelectFolder" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-1 transition-all" title="Pilih folder lokal untuk menyimpan PNG otomatis">
+                <button id="btnSelectFolder" type="button" class="px-2.5 py-2 sm:py-1.5 rounded-lg bg-white hover:bg-slate-50 active:scale-95 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-1 transition-all" title="Pilih folder lokal untuk menyimpan PNG otomatis">
                   <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-emerald-700"></i>
                   <span id="folderStatusLabel">Folder / ZIP</span>
                 </button>
-                <button id="btnSaveCurrentAsTemplate" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-semibold text-emerald-800 flex items-center gap-1 transition-all" title="Simpan sebagai Template">
+                <button id="btnSaveCurrentAsTemplate" type="button" class="px-2.5 py-2 sm:py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-[11px] font-semibold text-emerald-800 flex items-center gap-1 transition-all" title="Simpan sebagai Template">
                   <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
                   <span>Simpan</span>
                 </button>
-                <button id="btnCloseControlsPanel" type="button" onclick="window.toggleControlsPanel(false)" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 flex items-center gap-1 transition-all" title="Tutup panel pengaturan">
+                <button id="btnCloseControlsPanel" type="button" onclick="window.toggleControlsPanel(false)" class="px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 active:scale-95 border border-rose-200 text-rose-700 flex items-center gap-1 transition-all" title="Tutup panel pengaturan">
                   <i data-lucide="x" class="w-3.5 h-3.5"></i>
                   <span class="text-[11px] font-bold">Tutup</span>
                 </button>
@@ -778,13 +809,13 @@
               <div class="space-y-3">
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">1. Mode Background & Warna</label>
                 <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" data-bgmode="black" class="bg-mode-btn p-2 rounded-xl border-2 border-emerald-600 bg-slate-950 text-white text-[11px] font-semibold text-center transition-all">
+                  <button type="button" data-bgmode="black" class="bg-mode-btn p-2.5 sm:p-2 rounded-xl border-2 border-emerald-600 bg-slate-950 text-white text-[11px] font-semibold text-center active:scale-95 transition-all">
                     White on Black
                   </button>
-                  <button type="button" data-bgmode="white" class="bg-mode-btn p-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-[11px] font-semibold text-center transition-all">
+                  <button type="button" data-bgmode="white" class="bg-mode-btn p-2.5 sm:p-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-[11px] font-semibold text-center active:scale-95 transition-all">
                     Black on White
                   </button>
-                  <button type="button" data-bgmode="transparent" class="bg-mode-btn p-2 rounded-xl border border-slate-200 checkerboard-bg text-slate-900 text-[11px] font-bold text-center transition-all">
+                  <button type="button" data-bgmode="transparent" class="bg-mode-btn p-2.5 sm:p-2 rounded-xl border border-slate-200 checkerboard-bg text-slate-900 text-[11px] font-bold text-center active:scale-95 transition-all">
                     Transparent
                   </button>
                 </div>
@@ -849,14 +880,24 @@
                   <option value="Lemonada">Foda Display — Stylish Script (Lemonada)</option>
                 </select>
 
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-[11px] text-slate-500 mb-1">Ukuran Arab (<span id="arabicSizeVal">46</span>px)</label>
-                    <input type="range" id="arabicSizeSlider" min="24" max="96" value="46" class="w-full accent-emerald-700" />
+                    <label for="arabicSizeInput" class="block text-[11px] text-slate-500 mb-1">Ukuran Arab (px)</label>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden focus-within:border-emerald-600 focus-within:bg-white transition-all">
+                      <input type="number" id="arabicSizeInput" min="24" max="96" value="46" class="w-full px-3 py-2 sm:px-2.5 sm:py-1.5 text-xs font-mono font-bold text-slate-800 bg-transparent focus:outline-none" />
+                      <div class="flex flex-col border-l border-slate-200 bg-white">
+                        <button type="button" data-step-target="arabicSize" data-step="1" aria-label="Perbesar teks Arab" class="size-stepper-btn px-3 py-1 sm:px-2 sm:py-0.5 hover:bg-emerald-50 active:bg-emerald-100 text-slate-600 hover:text-emerald-800 border-b border-slate-100 transition-colors">
+                          <i data-lucide="chevron-up" class="w-3.5 h-3.5 sm:w-3 sm:h-3"></i>
+                        </button>
+                        <button type="button" data-step-target="arabicSize" data-step="-1" aria-label="Perkecil teks Arab" class="size-stepper-btn px-3 py-1 sm:px-2 sm:py-0.5 hover:bg-emerald-50 active:bg-emerald-100 text-slate-600 hover:text-emerald-800 transition-colors">
+                          <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-3 sm:h-3"></i>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                   <div>
                     <label class="block text-[11px] text-slate-500 mb-1">Ketebalan Teks Arab</label>
-                    <select id="arabicWeightSelect" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-600">
+                    <select id="arabicWeightSelect" class="w-full px-2.5 py-2.5 sm:py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-600">
                       <option value="400" selected>Regular (400)</option>
                       <option value="600">Semi-Bold (600)</option>
                       <option value="700">Bold (700)</option>
@@ -886,14 +927,24 @@
                   <option value="Poiret One">Poiret One (Geometris Deco Ramping)</option>
                 </select>
 
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-[11px] text-slate-500 mb-1">Ukuran Terjemah (<span id="transSizeVal">18</span>px)</label>
-                    <input type="range" id="transSizeSlider" min="12" max="42" value="18" class="w-full accent-emerald-700" />
+                    <label for="transSizeInput" class="block text-[11px] text-slate-500 mb-1">Ukuran Terjemah (px)</label>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden focus-within:border-emerald-600 focus-within:bg-white transition-all">
+                      <input type="number" id="transSizeInput" min="12" max="42" value="18" class="w-full px-3 py-2 sm:px-2.5 sm:py-1.5 text-xs font-mono font-bold text-slate-800 bg-transparent focus:outline-none" />
+                      <div class="flex flex-col border-l border-slate-200 bg-white">
+                        <button type="button" data-step-target="transSize" data-step="1" aria-label="Perbesar teks terjemahan" class="size-stepper-btn px-3 py-1 sm:px-2 sm:py-0.5 hover:bg-emerald-50 active:bg-emerald-100 text-slate-600 hover:text-emerald-800 border-b border-slate-100 transition-colors">
+                          <i data-lucide="chevron-up" class="w-3.5 h-3.5 sm:w-3 sm:h-3"></i>
+                        </button>
+                        <button type="button" data-step-target="transSize" data-step="-1" aria-label="Perkecil teks terjemahan" class="size-stepper-btn px-3 py-1 sm:px-2 sm:py-0.5 hover:bg-emerald-50 active:bg-emerald-100 text-slate-600 hover:text-emerald-800 transition-colors">
+                          <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-3 sm:h-3"></i>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                   <div>
                     <label class="block text-[11px] text-slate-500 mb-1">Jarak Ayat-Terjemah (<span id="spacingVal">8</span>px)</label>
-                    <input type="range" id="spacingSlider" min="0" max="64" value="8" class="w-full accent-emerald-700" />
+                    <input type="range" id="spacingSlider" min="-24" max="64" value="8" class="w-full accent-emerald-700 h-8 sm:h-6 cursor-pointer" />
                   </div>
                 </div>
               </div>
@@ -2499,10 +2550,11 @@
       const renderTransPreviewHtml = (idStr, msStr, enStr) => {
         if (state.language === "none") return "";
         const trPx = Math.round(state.transSize * state.previewZoom);
+        const gapPx = Math.round(state.spacing * state.previewZoom);
         if (state.language === "both" || state.language === "both_ms_en") {
           const primaryStr = state.language === "both_ms_en" ? msStr : idStr;
           return `
-            <div style="margin-top: ${state.spacing}px;" class="max-w-xl space-y-1.5">
+            <div style="margin-top: ${gapPx}px;" class="max-w-xl space-y-1.5">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${trPx}px;" class="leading-relaxed">${primaryStr}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${Math.max(11, Math.round(trPx * 0.9))}px;" class="leading-relaxed italic">${enStr}</p>
             </div>
@@ -2511,7 +2563,7 @@
         if (state.language === "both_en_id" || state.language === "both_en_ms") {
           const secondaryStr = state.language === "both_en_ms" ? msStr : idStr;
           return `
-            <div style="margin-top: ${state.spacing}px;" class="max-w-xl space-y-1.5">
+            <div style="margin-top: ${gapPx}px;" class="max-w-xl space-y-1.5">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${trPx}px;" class="leading-relaxed italic">${enStr}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${Math.max(11, Math.round(trPx * 0.9))}px;" class="leading-relaxed">${secondaryStr}</p>
             </div>
@@ -2519,7 +2571,7 @@
         }
         const singleText = state.language === "ms" ? msStr : (state.language === "id" ? idStr : enStr);
         const singleColor = state.language === "en" ? state.transEnColor : state.transColor;
-        return `<p style="font-family: '${state.transFont}', sans-serif; color: ${singleColor}; font-size: ${trPx}px; margin-top: ${state.spacing}px;" class="max-w-xl leading-relaxed">${singleText}</p>`;
+        return `<p style="font-family: '${state.transFont}', sans-serif; color: ${singleColor}; font-size: ${trPx}px; margin-top: ${gapPx}px;" class="max-w-xl leading-relaxed">${singleText}</p>`;
       };
 
       const fontOptionsHtml = (selectedFont) => `
@@ -2686,6 +2738,7 @@
       const scale = (sizeScales[state.previewSize] || 1.0) * state.previewZoom;
       const arPx = Math.round(state.arabicSize * scale);
       const trPx = Math.round(state.transSize * scale);
+      const gapPx = Math.round(state.spacing * scale);
       const isCalligraphicMushaf = ["UthmanicHafs", "IndoPakQuran", "Amiri Quran", "Aref Ruqaa", "Reem Kufi", "El Messiri", "Lemonada", "CustomArabicFont"].includes(state.arabicFont);
       const effectiveWeight = isCalligraphicMushaf ? "400" : state.arabicWeight;
       const isDecoArabic = ["Aref Ruqaa", "Reem Kufi", "El Messiri", "Lemonada", "CustomArabicFont"].includes(state.arabicFont);
@@ -2707,21 +2760,21 @@
           ? ""
           : isFirstPrimary
           ? `
-            <div style="margin-top: ${state.spacing}px;" class="max-w-3xl space-y-2">
+            <div style="margin-top: ${gapPx}px;" class="max-w-3xl space-y-2">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${trPx}px;" class="leading-relaxed font-normal">${primaryLocalText}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${Math.max(11, Math.round(trPx * 0.9))}px;" class="leading-relaxed font-normal italic">${ayah.enText}</p>
             </div>
           `
           : isFirstEnglish
           ? `
-            <div style="margin-top: ${state.spacing}px;" class="max-w-3xl space-y-2">
+            <div style="margin-top: ${gapPx}px;" class="max-w-3xl space-y-2">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${trPx}px;" class="leading-relaxed font-normal italic">${ayah.enText}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${Math.max(11, Math.round(trPx * 0.9))}px;" class="leading-relaxed font-normal">${primaryLocalText}</p>
             </div>
           `
           : `
             <p
-              style="font-family: '${state.transFont}', sans-serif; color: ${state.language === "en" ? state.transEnColor : state.transColor}; font-size: ${trPx}px; margin-top: ${state.spacing}px;"
+              style="font-family: '${state.transFont}', sans-serif; color: ${state.language === "en" ? state.transEnColor : state.transColor}; font-size: ${trPx}px; margin-top: ${gapPx}px;"
               class="max-w-3xl leading-relaxed font-normal"
             >${state.language === "en" ? ayah.enText : primaryLocalText}</p>
           `;
@@ -3557,10 +3610,11 @@
       const renderDualOrSingleSegmentTransHtml = (idStr, msStr, enStr, opacityStyle = "") => {
         if (state.language === "none") return "";
         const baseSz = Math.round(state.transSize * 0.85);
+        const segGapPx = Math.round(state.spacing * 0.85);
         const localStr = isMalayLanguageMode() ? (msStr || idStr || "") : (idStr || "");
         if (state.language === "both" || state.language === "both_ms_en") {
           return `
-            <div style="${opacityStyle}" class="mt-3 max-w-md space-y-1">
+            <div style="margin-top: ${segGapPx}px; ${opacityStyle}" class="max-w-md space-y-1">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${baseSz}px;">${localStr}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${Math.max(11, Math.round(baseSz * 0.9))}px;" class="italic">${enStr || ""}</p>
             </div>
@@ -3568,7 +3622,7 @@
         }
         if (state.language === "both_en_id" || state.language === "both_en_ms") {
           return `
-            <div style="${opacityStyle}" class="mt-3 max-w-md space-y-1">
+            <div style="margin-top: ${segGapPx}px; ${opacityStyle}" class="max-w-md space-y-1">
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transEnColor}; font-size: ${baseSz}px;" class="italic">${enStr || ""}</p>
               <p style="font-family: '${state.transFont}', sans-serif; color: ${state.transColor}; font-size: ${Math.max(11, Math.round(baseSz * 0.9))}px;">${localStr}</p>
             </div>
@@ -3577,7 +3631,7 @@
         const singleTxt = state.language === "en" ? (enStr || seg.translationText) : (localStr || seg.translationText);
         const singleClr = state.language === "en" ? state.transEnColor : state.transColor;
         if (!singleTxt) return "";
-        return `<p style="font-family: '${state.transFont}', sans-serif; color: ${singleClr}; font-size: ${baseSz}px; ${opacityStyle}" class="mt-3 max-w-md">${singleTxt}</p>`;
+        return `<p style="font-family: '${state.transFont}', sans-serif; color: ${singleClr}; font-size: ${baseSz}px; margin-top: ${segGapPx}px; ${opacityStyle}" class="max-w-md">${singleTxt}</p>`;
       };
 
       if (state.seg.viewMode === "context") {
@@ -3892,7 +3946,9 @@
       const arFontSize = Math.round(state.arabicSize * 1.45 * scaleFactor);
       const trFontSize = Math.round(state.transSize * 1.35 * scaleFactor);
       const badgeFontSize = Math.max(18, Math.round(20 * scaleFactor));
-      const gapBetweenArAndTr = Math.round(state.spacing * 1.35 * scaleFactor);
+      // Selaraskan visual jarak antara baris terakhir Arab (line-height preview ~2.35 vs canvas ~2.15)
+      const previewLineLeadOffset = (arFontSize * (isDecoFont ? 0.20 : 0.22)) / 2;
+      const gapBetweenArAndTr = Math.round(state.spacing * 1.45 * scaleFactor + previewLineLeadOffset);
 
       const arLineHeight = Math.round(arFontSize * (isDecoFont ? 2.45 : 2.15));
       const trLineHeight = Math.round(trFontSize * 1.52);
@@ -4445,23 +4501,30 @@
               Terapkan Template Ini
             </button>
           </div>
-        `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada template tersimpan.</p>`;
+        `).join("");
       }
 
       const prjGrid = document.getElementById("projectsGrid");
       if (prjGrid) {
-        prjGrid.innerHTML = state.projectsStore.map(p => `
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-4">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-emerald-800">${p.surahName} &bull; Ayat ${p.ayahNumber}</div>
-              <p dir="rtl" class="font-amiri text-xl text-slate-800 truncate mt-1">${p.originalArabic}</p>
-              <p class="text-[11px] text-slate-400 mt-1">${p.segments.length} Segmen &bull; ${p.updatedAt}</p>
+        if (!state.projectsStore.length) {
+          prjGrid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada proyek segmentasi tersimpan. Buka tab <strong>Smart Segmentation</strong> lalu klik <strong>Simpan Proyek</strong>.</div>`;
+        } else {
+          prjGrid.innerHTML = state.projectsStore.map(p => `
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold">${p.surahName} : Ayat ${p.ayahNumber}</span>
+                  <span class="text-[11px] text-slate-400">${p.segments?.length || 1} Segmen</span>
+                </div>
+                <p dir="rtl" class="font-uthmanic text-lg text-slate-800 truncate my-1">${p.originalArabic}</p>
+                <p class="text-[11px] text-slate-400">Disimpan: ${p.updatedAt || "Baru saja"}</p>
+              </div>
+              <button type="button" onclick="window.reopenSegProject('${p.id}')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-semibold text-xs border border-slate-200">
+                Buka Proyek Segmentasi
+              </button>
             </div>
-            <button type="button" onclick="window.reopenSegProject('${p.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">
-              Buka Proyek
-            </button>
-          </div>
-        `).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada proyek segmentasi tersimpan.</p>`;
+          `).join("");
+        }
       }
     }
 
@@ -4469,32 +4532,25 @@
       const aside = document.getElementById("studioControlsAside");
       const studioLayout = document.getElementById("studioMainLayout");
       const segHost = document.getElementById("segmentationControlsHost");
-      const backdrop = document.getElementById("mobileControlsBackdrop");
-      if (!aside) return;
+      if (!aside || !studioLayout) return;
 
       const isMobile = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth < 1024);
 
-      if (viewName === "segmentation" && segHost) {
-        segHost.appendChild(aside);
-        if (!isMobile) {
-          aside.classList.remove("hidden", "lg:hidden");
-          aside.style.display = "";
-          const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
-          if (openSegBtn) openSegBtn.classList.add("hidden");
-        } else {
-          // Ensure mobile bottom-sheet remains cleanly toggleable in segmentation
-          aside.style.display = "";
-          if (backdrop) {
-            backdrop.classList.toggle("hidden", aside.classList.contains("hidden"));
-          }
+      if (viewName === "segmentation") {
+        if (segHost && aside.parentElement !== segHost) {
+          segHost.appendChild(aside);
         }
-      } else if (studioLayout) {
-        studioLayout.insertBefore(aside, studioLayout.firstChild);
-        if (isMobile && backdrop) {
-          backdrop.classList.toggle("hidden", aside.classList.contains("hidden"));
+        if (!isMobile) {
+          window.toggleControlsPanel(true);
+        }
+      } else {
+        if (aside.parentElement !== studioLayout) {
+          studioLayout.insertBefore(aside, studioLayout.firstChild);
         }
       }
     }
+
+    let controlsCloseTimer = null;
 
     window.toggleControlsPanel = (forceOpen = null) => {
       const aside = document.getElementById("studioControlsAside");
@@ -4503,19 +4559,55 @@
       const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
       if (!aside) return;
 
+      if (controlsCloseTimer) {
+        clearTimeout(controlsCloseTimer);
+        controlsCloseTimer = null;
+      }
+
       const isMobile = state.deviceMode === "mobile" || (state.deviceMode === "auto" && window.innerWidth < 1024);
-      const currentlyOpen = !aside.classList.contains("hidden") && (isMobile || !aside.classList.contains("lg:hidden")) && aside.style.display !== "none";
+      const currentlyOpen = !aside.classList.contains("hidden")
+        && (isMobile || !aside.classList.contains("lg:hidden"))
+        && aside.style.display !== "none"
+        && !aside.classList.contains("panel-entering-mobile")
+        && !aside.classList.contains("panel-entering-desktop");
       const nextOpen = forceOpen !== null ? Boolean(forceOpen) : !currentlyOpen;
 
-      if (isMobile) {
-        aside.classList.toggle("hidden", !nextOpen);
-        aside.style.display = nextOpen ? "block" : "none";
-        if (backdrop) backdrop.classList.toggle("hidden", !nextOpen);
+      if (nextOpen) {
+        aside.classList.remove("hidden", "lg:hidden");
+        aside.style.display = "block";
+        aside.classList.add(isMobile ? "panel-entering-mobile" : "panel-entering-desktop");
+
+        if (isMobile && backdrop) {
+          backdrop.classList.remove("hidden");
+          backdrop.classList.add("backdrop-entering");
+        } else if (backdrop) {
+          backdrop.classList.add("hidden");
+        }
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            aside.classList.remove("panel-entering-mobile", "panel-entering-desktop");
+            if (isMobile && backdrop) {
+              backdrop.classList.remove("backdrop-entering");
+            }
+          });
+        });
       } else {
-        aside.classList.toggle("hidden", !nextOpen);
-        aside.classList.toggle("lg:hidden", !nextOpen);
-        aside.style.display = nextOpen ? "block" : "none";
-        if (backdrop) backdrop.classList.add("hidden");
+        aside.classList.add(isMobile ? "panel-entering-mobile" : "panel-entering-desktop");
+        if (isMobile && backdrop) {
+          backdrop.classList.add("backdrop-entering");
+        }
+        controlsCloseTimer = setTimeout(() => {
+          aside.classList.add("hidden");
+          if (!isMobile) aside.classList.add("lg:hidden");
+          aside.style.display = "none";
+          aside.classList.remove("panel-entering-mobile", "panel-entering-desktop");
+          if (backdrop) {
+            backdrop.classList.add("hidden");
+            backdrop.classList.remove("backdrop-entering");
+          }
+          controlsCloseTimer = null;
+        }, 280);
       }
 
       if (openStudioBtn) {
@@ -4530,16 +4622,29 @@
     };
 
     window.applyDeviceMode = (modeName, silent = false) => {
-// ... existing code ... -->
-      const openStudioBtn = document.getElementById("btnOpenControlsPanel");
-      const openSegBtn = document.getElementById("btnOpenControlsPanelSeg");
-      if (openStudioBtn) {
-        openStudioBtn.classList.remove("hidden");
-        openStudioBtn.classList.add("lg:inline-flex");
+      const validModes = ["auto", "mobile", "desktop"];
+      const chosen = validModes.includes(modeName) ? modeName : "auto";
+      state.deviceMode = chosen;
+
+      document.body.classList.remove("device-mode-mobile", "device-mode-desktop");
+      if (chosen === "mobile") {
+        document.body.classList.add("device-mode-mobile");
+      } else if (chosen === "desktop") {
+        document.body.classList.add("device-mode-desktop");
       }
-      if (openSegBtn) {
-        openSegBtn.classList.remove("hidden");
-      }
+
+      document.querySelectorAll(".device-mode-btn").forEach(btn => {
+        const isActive = btn.dataset.devicemode === chosen;
+        btn.classList.toggle("bg-white", isActive);
+        btn.classList.toggle("text-emerald-800", isActive);
+        btn.classList.toggle("shadow-xs", isActive);
+        btn.classList.toggle("text-slate-600", !isActive);
+      });
+
+      const activeViewEl = document.querySelector(".view-section:not(.hidden)");
+      const activeViewName = activeViewEl ? activeViewEl.id.replace("view-", "") : "studio";
+      mountControlsPanelForView(activeViewName);
+      syncStickyHeaderOffset();
 
       if (!silent) {
         const labels = { auto: "Otomatis", mobile: "Tampilan HP", desktop: "Tampilan Laptop" };
@@ -4547,11 +4652,144 @@
       }
       lucide.createIcons();
     };
-
-    document.querySelectorAll(".device-mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        window.applyDeviceMode(btn.dataset.devicemode);
+    let visualPreviewRafId = null;
+    function scheduleSmoothVisualUpdate(includeOpening = true) {
+      if (visualPreviewRafId) return;
+      visualPreviewRafId = requestAnimationFrame(() => {
+        visualPreviewRafId = null;
+        if (includeOpening) renderOpeningCards();
+        renderAyahCards();
+        renderLiveSegmentPreview();
       });
+    }
+
+    const bindColorPair = (pickerId, hexId, stateKey) => {
+      const picker = document.getElementById(pickerId);
+      const hex = document.getElementById(hexId);
+      if (picker) {
+        picker.addEventListener("input", (e) => {
+          state[stateKey] = e.target.value;
+          if (hex) hex.value = e.target.value.toUpperCase();
+          scheduleSmoothVisualUpdate(true);
+        });
+      }
+      if (hex) {
+        hex.addEventListener("change", (e) => {
+          const val = e.target.value.trim();
+          if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+            state[stateKey] = val;
+            if (picker) picker.value = val;
+            scheduleSmoothVisualUpdate(true);
+          }
+        });
+      }
+    };
+
+    bindColorPair("arabicColorPicker", "arabicColorHex", "arabicColor");
+    bindColorPair("transColorPicker", "transColorHex", "transColor");
+    bindColorPair("transEnColorPicker", "transEnColorHex", "transEnColor");
+    bindColorPair("bgColorPicker", "bgColorHex", "bgColor");
+
+    const bindInputControl = (id, handler) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", handler);
+    };
+
+    bindInputControl("arabicFontSelect", (e) => {
+      state.arabicFont = e.target.value;
+      state.ayahs.forEach(a => {
+        a.arabic = normalizeQuranGlyphs(getSourceArabicForFont(a, state.arabicFont), state.arabicFont);
+      });
+      renderOpeningCards();
+      renderAyahCards();
+      if (state.ayahs.length > 0) {
+        initSegmentationForAyah(state.seg.ayahIndex, state.seg.splitAfterIndices, state.seg.segments, state.seg.transSplitAfterIndices, state.seg.transEnSplitAfterIndices, state.seg.transMsSplitAfterIndices);
+      }
+    });
+
+    bindInputControl("arabicSizeInput", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      if (!Number.isNaN(parsed)) {
+        state.arabicSize = Math.min(96, Math.max(24, parsed));
+        scheduleSmoothVisualUpdate(true);
+      }
+    });
+
+    const arabicSizeInputEl = document.getElementById("arabicSizeInput");
+    if (arabicSizeInputEl) {
+      arabicSizeInputEl.addEventListener("change", () => syncControlsWithState());
+    }
+
+    bindInputControl("arabicWeightSelect", (e) => {
+      state.arabicWeight = e.target.value;
+      scheduleSmoothVisualUpdate(false);
+    });
+
+    bindInputControl("transFontSelect", (e) => {
+      state.transFont = e.target.value;
+      scheduleSmoothVisualUpdate(true);
+    });
+
+    bindInputControl("transSizeInput", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      if (!Number.isNaN(parsed)) {
+        state.transSize = Math.min(42, Math.max(12, parsed));
+        scheduleSmoothVisualUpdate(true);
+      }
+    });
+
+    const transSizeInputEl = document.getElementById("transSizeInput");
+    if (transSizeInputEl) {
+      transSizeInputEl.addEventListener("change", () => syncControlsWithState());
+    }
+
+    document.querySelectorAll(".size-stepper-btn").forEach(btn => {
+      let holdDelayTimer = null;
+      let holdRepeatInterval = null;
+
+      const applyStepOnce = () => {
+        const target = btn.dataset.stepTarget;
+        const delta = parseInt(btn.dataset.step, 10) || 0;
+        if (target === "arabicSize") {
+          state.arabicSize = Math.min(96, Math.max(24, state.arabicSize + delta));
+        } else if (target === "transSize") {
+          state.transSize = Math.min(42, Math.max(12, state.transSize + delta));
+        }
+        syncControlsWithState();
+        scheduleSmoothVisualUpdate(true);
+      };
+
+      const stopHold = () => {
+        if (holdDelayTimer) {
+          clearTimeout(holdDelayTimer);
+          holdDelayTimer = null;
+        }
+        if (holdRepeatInterval) {
+          clearInterval(holdRepeatInterval);
+          holdRepeatInterval = null;
+        }
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        applyStepOnce();
+        stopHold();
+        holdDelayTimer = setTimeout(() => {
+          holdRepeatInterval = setInterval(applyStepOnce, 65);
+        }, 320);
+      });
+
+      btn.addEventListener("pointerup", stopHold);
+      btn.addEventListener("pointerleave", stopHold);
+      btn.addEventListener("pointercancel", stopHold);
+    });
+
+    bindInputControl("spacingSlider", (e) => {
+      const parsed = parseInt(e.target.value, 10);
+      state.spacing = Number.isNaN(parsed) ? 8 : parsed;
+      const spacingValEl = document.getElementById("spacingVal");
+      if (spacingValEl) spacingValEl.textContent = state.spacing;
+      scheduleSmoothVisualUpdate(true);
     });
 
     function switchView(viewName) {
@@ -4787,13 +5025,11 @@
       setVal("bgColorHex", state.bgColor.toUpperCase());
 
       setVal("arabicFontSelect", state.arabicFont);
-      setVal("arabicSizeSlider", state.arabicSize);
-      setText("arabicSizeVal", state.arabicSize);
+      setVal("arabicSizeInput", state.arabicSize);
       setVal("arabicWeightSelect", state.arabicWeight);
 
       setVal("transFontSelect", state.transFont);
-      setVal("transSizeSlider", state.transSize);
-      setText("transSizeVal", state.transSize);
+      setVal("transSizeInput", state.transSize);
       setVal("spacingSlider", state.spacing);
       setText("spacingVal", state.spacing);
 
@@ -4870,41 +5106,61 @@
       }
       const langWrap = document.getElementById("langDropdownWrapper");
       const langMenu = document.getElementById("langDropdownMenu");
+      const langChevron = document.getElementById("langDropdownChevron");
       if (langWrap && langMenu && !langWrap.contains(e.target)) {
         langMenu.classList.add("hidden");
+        if (langChevron) langChevron.classList.remove("rotate-180");
       }
     });
 
-    const langDropdownBtn = document.getElementById("langDropdownBtn");
-    const langDropdownMenu = document.getElementById("langDropdownMenu");
-    if (langDropdownBtn && langDropdownMenu) {
-      langDropdownBtn.addEventListener("click", () => {
-        langDropdownMenu.classList.toggle("hidden");
+    const langDropdownBtnEl = document.getElementById("langDropdownBtn");
+    const langDropdownMenuEl = document.getElementById("langDropdownMenu");
+    const langDropdownChevronEl = document.getElementById("langDropdownChevron");
+
+    if (langDropdownBtnEl && langDropdownMenuEl) {
+      langDropdownBtnEl.addEventListener("click", () => {
+        const willOpen = langDropdownMenuEl.classList.contains("hidden");
+        langDropdownMenuEl.classList.toggle("hidden", !willOpen);
+        if (langDropdownChevronEl) {
+          langDropdownChevronEl.classList.toggle("rotate-180", willOpen);
+        }
       });
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.language = btn.dataset.lang;
-        const lbl = document.getElementById("activeLangLabel");
-        if (lbl) lbl.textContent = `Bahasa: ${btn.dataset.label}`;
+        const activeLangLbl = document.getElementById("activeLangLabel");
+        if (activeLangLbl) activeLangLbl.textContent = `Bahasa: ${btn.dataset.label}`;
 
         document.querySelectorAll(".lang-btn").forEach(b => {
-          const active = b.dataset.lang === state.language;
-          b.className = active
+          const isSelected = b.dataset.lang === state.language;
+          b.className = isSelected
             ? "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 transition-all"
             : "lang-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all";
           const checkIcon = b.querySelector(".lang-check");
-          if (checkIcon) checkIcon.classList.toggle("hidden", !active);
+          if (checkIcon) checkIcon.classList.toggle("hidden", !isSelected);
         });
 
-        if (langDropdownMenu) langDropdownMenu.classList.add("hidden");
+        if (langDropdownMenuEl) langDropdownMenuEl.classList.add("hidden");
+        if (langDropdownChevronEl) langDropdownChevronEl.classList.remove("rotate-180");
+
+        const isMalay = isMalayLanguageMode();
+        const isIndo = ["id", "both", "both_en_id"].includes(state.language);
+        const transTitle = (isIndo || isMalay) ? state.currentSurah.id : state.currentSurah.en;
+        const bannerTitleEl = document.getElementById("bannerSurahTitle");
+        if (bannerTitleEl) {
+          bannerTitleEl.innerHTML = `${state.currentSurah.la} <span class="text-emerald-300 font-normal text-lg">(${transTitle})</span>`;
+        }
+
         renderOpeningCards();
         renderAyahCards();
-        rebuildSegmentsFromSplits();
-        renderTransWordBoundaryEditor();
-        renderSegmentsList();
-        renderLiveSegmentPreview();
+        if (state.ayahs.length > 0) {
+          rebuildSegmentsFromSplits();
+          renderTransWordBoundaryEditor();
+          renderSegmentsList();
+          renderLiveSegmentPreview();
+        }
       });
     });
 
@@ -4915,100 +5171,18 @@
           state.bgColor = "#000000";
           state.arabicColor = "#ffffff";
           state.transColor = "#e2e8f0";
+          state.transEnColor = "#fbbf24";
         } else if (state.bgMode === "white") {
           state.bgColor = "#ffffff";
           state.arabicColor = "#0f172a";
           state.transColor = "#334155";
+          state.transEnColor = "#64748b";
         }
         syncControlsWithState();
         renderOpeningCards();
         renderAyahCards();
         renderLiveSegmentPreview();
       });
-    });
-
-    const bindColorPair = (pickerId, hexId, stateKey) => {
-      const picker = document.getElementById(pickerId);
-      const hex = document.getElementById(hexId);
-      if (picker) {
-        picker.addEventListener("input", (e) => {
-          state[stateKey] = e.target.value;
-          if (hex) hex.value = e.target.value.toUpperCase();
-          renderOpeningCards();
-          renderAyahCards();
-          renderLiveSegmentPreview();
-        });
-      }
-      if (hex) {
-        hex.addEventListener("change", (e) => {
-          const val = e.target.value.trim();
-          if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-            state[stateKey] = val;
-            if (picker) picker.value = val;
-            renderOpeningCards();
-            renderAyahCards();
-            renderLiveSegmentPreview();
-          }
-        });
-      }
-    };
-
-    bindColorPair("arabicColorPicker", "arabicColorHex", "arabicColor");
-    bindColorPair("transColorPicker", "transColorHex", "transColor");
-    bindColorPair("transEnColorPicker", "transEnColorHex", "transEnColor");
-    bindColorPair("bgColorPicker", "bgColorHex", "bgColor");
-
-    const bindInputControl = (id, handler) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("input", handler);
-    };
-
-    bindInputControl("arabicFontSelect", (e) => {
-      state.arabicFont = e.target.value;
-      state.ayahs.forEach(a => {
-        a.arabic = normalizeQuranGlyphs(getSourceArabicForFont(a, state.arabicFont), state.arabicFont);
-      });
-      renderOpeningCards();
-      renderAyahCards();
-      if (state.ayahs.length > 0) {
-        initSegmentationForAyah(state.seg.ayahIndex, state.seg.splitAfterIndices, state.seg.segments, state.seg.transSplitAfterIndices, state.seg.transEnSplitAfterIndices, state.seg.transMsSplitAfterIndices);
-      }
-    });
-
-    bindInputControl("arabicSizeSlider", (e) => {
-      state.arabicSize = parseInt(e.target.value, 10) || 46;
-      syncControlsWithState();
-      renderOpeningCards();
-      renderAyahCards();
-      renderLiveSegmentPreview();
-    });
-
-    bindInputControl("arabicWeightSelect", (e) => {
-      state.arabicWeight = e.target.value;
-      renderAyahCards();
-      renderLiveSegmentPreview();
-    });
-
-    bindInputControl("transFontSelect", (e) => {
-      state.transFont = e.target.value;
-      renderOpeningCards();
-      renderAyahCards();
-      renderLiveSegmentPreview();
-    });
-
-    bindInputControl("transSizeSlider", (e) => {
-      state.transSize = parseInt(e.target.value, 10) || 18;
-      syncControlsWithState();
-      renderOpeningCards();
-      renderAyahCards();
-      renderLiveSegmentPreview();
-    });
-
-    bindInputControl("spacingSlider", (e) => {
-      state.spacing = parseInt(e.target.value, 10) || 8;
-      syncControlsWithState();
-      renderOpeningCards();
-      renderAyahCards();
     });
 
     bindInputControl("resolutionSelect", (e) => {
